@@ -34,19 +34,26 @@ class Command(BaseCommand):
             default=None,
             help="Replace null/missing values with this string in the output dataset",
         )
+        parser.add_argument(
+            "--important-only",
+            action="store_true",
+            help="Keep only important asset rows/columns (removes dead hosts, static assets, and noise)",
+        )
 
     def handle(self, *args, **options):
         input_path = Path(options["input_json"])
         if not input_path.exists():
             raise CommandError(f"Input file not found: {input_path}")
 
+        important_only = bool(options["important_only"])
         raw_data = json.loads(input_path.read_text(encoding="utf-8"))
-        schema_type, tables = extract_datasets(raw_data)
-        self.stdout.write(f"Detected schema: {schema_type} ({len(tables)} tables)")
+        schema_type, tables = extract_datasets(raw_data, important_only=important_only)
+        self.stdout.write(f"Detected schema: {schema_type} ({len(tables)} tables, important_only={important_only})")
 
         out_dir = Path(options["output_dir"])
         out_dir.mkdir(parents=True, exist_ok=True)
         stem = input_path.stem
+        prefix = f"{stem}_important" if important_only else stem
 
         null_mode = "replace" if options["null_value"] is not None else "keep"
         null_value = options["null_value"] or ""
@@ -67,7 +74,7 @@ class Command(BaseCommand):
                     null_mode=null_mode,
                     null_value=null_value,
                 )
-                out_file = out_dir / f"{stem}_dataset.{ext}"
+                out_file = out_dir / f"{prefix}_dataset.{ext}"
                 out_file.write_bytes(data_bytes)
                 self.stdout.write(self.style.SUCCESS(f"Wrote {out_file} ({len(data_bytes):,} bytes)"))
             else:
@@ -81,6 +88,7 @@ class Command(BaseCommand):
                         null_mode=null_mode,
                         null_value=null_value,
                     )
-                    out_file = out_dir / f"{stem}_{tkey}.{ext}"
+                    suffix = tkey if not (important_only and tkey == "important_assets") else "assets"
+                    out_file = out_dir / f"{prefix}_{suffix}.{ext}"
                     out_file.write_bytes(data_bytes)
                     self.stdout.write(self.style.SUCCESS(f"Wrote {out_file} ({len(tables[tkey].df)} rows, {len(data_bytes):,} bytes)"))

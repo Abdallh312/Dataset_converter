@@ -26,8 +26,12 @@ from .services.dataset_converter import (
 )
 from .services.supabase_sync import is_supabase_api_ready, upload_pair_to_supabase_storage
 
-# In-memory cache keyed by (source_id, size_bytes, uploaded_ts)
-_SOURCE_CACHE: dict[tuple[int, int, float], tuple[Any, str, dict[str, DatasetTable], dict[str, Any]]] = {}
+# In-memory cache keyed by (source_id, size_bytes, uploaded_ts, important_only)
+_SOURCE_CACHE: dict[tuple[int, int, float, bool], tuple[Any, str, dict[str, DatasetTable], dict[str, Any]]] = {}
+
+
+def _is_important_only(request: HttpRequest) -> bool:
+    return request.GET.get("important_only", "").strip().lower() in ("1", "true", "yes")
 
 
 def _get_source_bytes(source: JsonSource) -> bytes:
@@ -86,14 +90,17 @@ def _ensure_sample_source() -> JsonSource | None:
     )
 
 
-def _load_source_bundle(source: JsonSource) -> tuple[Any, str, dict[str, DatasetTable], dict[str, Any]]:
-    cache_key = (source.id, int(source.file_size_bytes), source.uploaded_at.timestamp())
+def _load_source_bundle(
+    source: JsonSource,
+    important_only: bool = False,
+) -> tuple[Any, str, dict[str, DatasetTable], dict[str, Any]]:
+    cache_key = (source.id, int(source.file_size_bytes), source.uploaded_at.timestamp(), important_only)
     if cache_key in _SOURCE_CACHE:
         return _SOURCE_CACHE[cache_key]
 
     raw_bytes = _get_source_bytes(source)
     raw_data = json.loads(raw_bytes.decode("utf-8"))
-    schema_type, tables = extract_datasets(raw_data)
+    schema_type, tables = extract_datasets(raw_data, important_only=important_only)
     analytics = compute_analytics(raw_data, schema_type, tables)
     if len(_SOURCE_CACHE) > 12:
         _SOURCE_CACHE.clear()
@@ -239,7 +246,8 @@ def api_sources(request: HttpRequest) -> JsonResponse:
 @require_GET
 def api_source_overview(request: HttpRequest, source_id: int) -> JsonResponse:
     source = get_object_or_404(JsonSource, id=source_id)
-    _, schema_type, tables, analytics = _load_source_bundle(source)
+    important_only = _is_important_only(request)
+    _, schema_type, tables, analytics = _load_source_bundle(source, important_only=important_only)
 
     tables_meta = []
     for key, tbl in tables.items():
@@ -271,7 +279,8 @@ def api_source_overview(request: HttpRequest, source_id: int) -> JsonResponse:
 @require_GET
 def api_table_preview(request: HttpRequest, source_id: int) -> JsonResponse:
     source = get_object_or_404(JsonSource, id=source_id)
-    _, _, tables, _ = _load_source_bundle(source)
+    important_only = _is_important_only(request)
+    _, _, tables, _ = _load_source_bundle(source, important_only=important_only)
 
     table_key = request.GET.get("table") or next(iter(tables.keys()))
     if table_key not in tables:
@@ -305,7 +314,7 @@ def api_table_preview(request: HttpRequest, source_id: int) -> JsonResponse:
 
     filter_facets: dict[str, list[str]] = {}
     candidate_cols = [
-        "is_alive", "status_code", "source", "webserver", "cdn",
+        "asset_type", "is_alive", "status_code", "source", "webserver", "cdn",
         "endpoint_status_code", "endpoint_content_type", "depth", "host_source",
     ]
     for col in candidate_cols:
@@ -333,7 +342,8 @@ def export_dataset(request: HttpRequest, source_id: int) -> HttpResponse:
     source = get_object_or_404(JsonSource, id=source_id)
     # Ensure input JSON bytes are saved in the database alongside the output
     source_bytes = _get_source_bytes(source)
-    _, _, tables, _ = _load_source_bundle(source)
+    important_only = _is_important_only(request)
+    _, _, tables, _ = _load_source_bundle(source, important_only=important_only)
 
     table_key = request.GET.get("table") or next(iter(tables.keys()))
     if table_key not in tables:
@@ -369,6 +379,8 @@ def export_dataset(request: HttpRequest, source_id: int) -> HttpResponse:
     stem = Path(source.name).stem.split(" ")[0]
     stem = re.sub(r"[^A-Za-z0-9._-]+", "_", stem) or "dataset"
     suffix = "full_workbook" if (include_all_tables and fmt in ("xlsx", "sqlite")) else table_key
+    if important_only and not suffix.startswith("important"):
+        suffix = f"important_{suffix}"
     download_name = f"{stem}_{suffix}.{ext}"
 
     record = ConversionRecord.objects.create(
@@ -384,6 +396,7 @@ def export_dataset(request: HttpRequest, source_id: int) -> HttpResponse:
         null_mode=null_mode,
         null_value=null_value if null_mode == "replace" else "",
         filters_json=json.dumps({
+            "important_only": important_only,
             "search": search,
             "filters": column_filters,
             "columns": selected_columns,

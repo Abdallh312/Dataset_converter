@@ -217,6 +217,11 @@
           <div class="space-y-2">
             <div class="text-xs font-semibold uppercase tracking-wider muted-text">2. Choose Dataset Table</div>
             <div id="tableTabs" class="flex flex-wrap gap-2"></div>
+            <label class="inline-flex items-center gap-2 text-xs cursor-pointer pt-1">
+              <input id="importantOnlyCheck" type="checkbox" class="w-4 h-4 accent-blue-600" />
+              <span class="font-medium">Important Data Only</span>
+              <span class="muted-text">(keep live assets, drop dead/static/noisy data; source JSON unchanged)</span>
+            </label>
             <p id="activeTableDesc" class="text-xs muted-text pt-0.5">Select a table extracted from your JSON.</p>
           </div>
 
@@ -473,6 +478,7 @@
     const state = {
       sourceId: initialSourceId,
       overview: null,
+        importantOnly: false,
         activeTable: null,
           selectedFormat: "csv",
             selectedColumns: [],
@@ -622,7 +628,8 @@
 
     async function loadOverview() {
       if (!state.sourceId) return;
-      const res = await fetch(`/api/sources/${state.sourceId}/overview/`);
+      const qs = state.importantOnly ? "?important_only=1" : "";
+      const res = await fetch(`/api/sources/${state.sourceId}/overview/${qs}`);
       const data = await res.json();
       state.overview = data;
 
@@ -742,6 +749,7 @@
 
     function buildQueryParams(includeColumns = true) {
       const params = new URLSearchParams();
+      if (state.importantOnly) params.set("important_only", "1");
       if (state.activeTable) params.set("table", state.activeTable);
       if (state.search) params.set("search", state.search);
       params.set("page", String(state.page));
@@ -991,6 +999,11 @@
     });
 
     // Workspace Controls
+    document.getElementById("importantOnlyCheck").addEventListener("change", (e) => {
+      state.importantOnly = e.target.checked;
+      loadOverview();
+    });
+
     document.getElementById("sourceSelect").addEventListener("change", (e) => {
       state.sourceId = Number(e.target.value);
       loadOverview();

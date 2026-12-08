@@ -1,0 +1,74 @@
+﻿hostname,ip,url,status_code,title,webserver,cdn,technologies,endpoints_count
+1pass-scim.it.vinted.com,172.67.178.131,https://1pass-scim.it.vinted.com,200.0,1Password SCIM bridge,cloudflare,cloudflare,"Cloudflare, Cloudflare Browser Insights, Envoy, HTTP/3",0
+admin-careers.vinted.com,172.66.2.216,https://admin-careers.vinted.com,200.0,Welcome to your Strapi app,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management, HSTS, Strapi, Varnish",1
+admin-static-assets.vinted.com,3.165.255.29,https://admin-static-assets.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+aim-marketplace.vinted.com,34.49.126.109,https://aim-marketplace.vinted.com,404.0,,Google Frontend,,"Google Cloud, Google Cloud CDN, Google Cloud Load Balancing, Google Cloud Trace, HTTP/3",0
+api-careers.vinted.com,172.66.2.216,https://api-careers.vinted.com,200.0,Welcome to your Strapi app,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management, HSTS, Strapi, Varnish",0
+api-sandbox.seller.vinted.com,162.159.142.220,https://api-sandbox.seller.vinted.com,404.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+api.edge.vinted.com,162.159.142.220,https://api.edge.vinted.com,404.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+api.edge.www.vinted.com,162.159.142.220,https://api.edge.www.vinted.com,404.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+api.seller.vinted.com,162.159.142.220,https://api.seller.vinted.com,404.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+api.vinted.com,172.66.2.216,https://api.vinted.com,404.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+appsec-workstations-ingress.svc.vinted.com,172.66.2.216,https://appsec-workstations-ingress.svc.vinted.com,403.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+artefact-storage.svc.vinted.com,185.68.39.22,https://artefact-storage.svc.vinted.com,403.0,403 Forbidden,nginx,,Nginx,0
+atlantis-okta.svc.vinted.com,162.159.142.220,https://atlantis-okta.svc.vinted.com,403.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+badger.it.vinted.com,172.67.178.131,https://badger.it.vinted.com,200.0,Yopass: Share Secrets Securely,cloudflare,cloudflare,"Cloudflare, Cloudflare Browser Insights, Envoy, HSTS, HTTP/3",8
+bloom-brain.svc.vinted.com,162.159.142.220,https://bloom-brain.svc.vinted.com,403.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+careers.vinted.com,162.159.142.220,https://careers.vinted.com,200.0,Vinted Careers | Grow at Vinted - Vinted,cloudflare,cloudflare,"Amazon S3, Amazon Web Services, Cloudflare, Cloudflare Bot Management, Google Tag Manager, Linkedin Ads, Next.js, Node.js, OneTrust, React, Webpack, cdnjs",150
+carrier-assets.vinted.com,18.161.97.91,https://carrier-assets.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+company.vinted.com,172.66.2.216,https://company.vinted.com,200.0,Vinted Group | Newsroom,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management, Envoy, Next.js, Node.js, React, Webpack",12
+core.vinted.com,172.66.2.216,https://core.vinted.com,403.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+crm-static.vinted.com,54.230.183.86,https://crm-static.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+cs-tool-web-assets-sandbox.vinted.com,18.161.97.2,https://cs-tool-web-assets-sandbox.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",1
+cs-tool-web-assets.vinted.com,216.137.52.106,https://cs-tool-web-assets.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+ems.it.vinted.com,4.175.197.124,https://ems.it.vinted.com,200.0,,Apache,,"Apache HTTP Server, HSTS",3
+engineering.vinted.com,172.67.155.133,https://engineering.vinted.com,200.0,Blog | Vinted Engineering,cloudflare,cloudflare,"Cloudflare, Cloudflare Browser Insights, Fastly, Font Awesome, GitHub Pages, Google Ads, Google Ads Conversion Tracking, Google Analytics, HTTP/3, Linkedin Ads, Varnish",0
+fraud-moderation.vinted.com,143.204.214.119,https://fraud-moderation.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+gh-events.svc.vinted.com,172.66.2.216,https://gh-events.svc.vinted.com,403.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+help-center-sandbox-static.vinted.com,18.161.97.45,https://help-center-sandbox-static.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+help-center-static.vinted.com,3.175.86.26,https://help-center-static.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+isafoss-stage.it.vinted.com,20.73.188.223,https://isafoss-stage.it.vinted.com,403.0,403 Forbidden,nginx/1.31.9,,Nginx:1.31.9,0
+isafoss.it.vinted.com,13.81.80.214,https://isafoss.it.vinted.com,403.0,403 Forbidden,nginx/1.31.9,,Nginx:1.31.9,0
+item-verification-images.vinted.com,3.175.86.70,https://item-verification-images.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+k7v3q2.vinted.com,3.175.86.101,https://k7v3q2.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+learning.vinted.com,3.126.113.133,https://learning.vinted.com,200.0,Loading,,,HSTS,1
+legal-assets.vinted.com,3.175.86.86,https://legal-assets.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+llm-gateway.svc.vinted.com,162.159.142.220,https://llm-gateway.svc.vinted.com,403.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+localisation-assets-sandbox.vinted.com,52.85.118.119,https://localisation-assets-sandbox.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+localisation-assets.vinted.com,3.164.182.35,https://localisation-assets.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+marketplace-web-assets-sandbox.vinted.com,52.85.118.126,https://marketplace-web-assets-sandbox.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",1
+marketplace-web-assets.vinted.com,52.84.45.76,https://marketplace-web-assets.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+mcp-gateway-xaa.svc.vinted.com,162.159.142.220,https://mcp-gateway-xaa.svc.vinted.com,403.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",1
+moderation-platform-assets-sandbox.vinted.com,54.230.183.26,https://moderation-platform-assets-sandbox.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+moderation-platform-assets.vinted.com,3.174.255.69,https://moderation-platform-assets.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",1
+offers-marketplace-web-assets.vinted.com,3.174.255.94,https://offers-marketplace-web-assets.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+old.vinted.com,52.85.118.61,https://old.vinted.com,200.0,Join us on the new Vinted,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",1
+press-center-static.vinted.com,3.164.182.118,https://press-center-static.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+pro-docs.svc.vinted.com,162.159.142.220,https://pro-docs.svc.vinted.com,200.0,API Documentation,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management, Envoy",4
+pro-portal.svc.vinted.com,,,,,,,,4
+reinvinted.vinted.com,162.159.142.220,https://reinvinted.vinted.com,406.0,Time to upgrade your browser | Vinted,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management, Envoy",1
+research-open-ends-analyzer-tool.svc.vinted.com,172.66.2.216,https://research-open-ends-analyzer-tool.svc.vinted.com,403.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+ship-approver-github.svc.vinted.com,172.66.2.216,https://ship-approver-github.svc.vinted.com,404.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management, Envoy",0
+shipping-sandbox.vinted.com,172.66.2.216,https://shipping-sandbox.vinted.com,200.0,Vinted Go,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management, Envoy",0
+shipping.vinted.com,162.159.142.220,https://shipping.vinted.com,200.0,Vinted Go,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management, Envoy",0
+sse-sandbox.vinted.com,162.159.142.220,https://sse-sandbox.vinted.com,404.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+sse-sandbox.www.vinted.com,162.159.142.220,https://sse-sandbox.www.vinted.com,525.0,,cloudflare,cloudflare,Cloudflare,1
+sse.vinted.com,172.66.2.216,https://sse.vinted.com,404.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+sse.www.vinted.com,162.159.142.220,https://sse.www.vinted.com,404.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+stage-aim-marketplace.vinted.com,34.96.124.74,https://stage-aim-marketplace.vinted.com,404.0,,Google Frontend,,"Google Cloud, Google Cloud CDN, Google Cloud Load Balancing, Google Cloud Trace, HTTP/3",0
+static-assets.vinted.com,99.86.171.81,https://static-assets.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+static.vinted.com,52.85.118.126,https://static.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+stats.vinted.com,172.66.1.166,https://stats.vinted.com,200.0,,cloudflare,cloudflare,"Cloudflare, HSTS, HTTP/3",0
+svc-ai-automerger-github.svc.vinted.com,162.159.142.220,https://svc-ai-automerger-github.svc.vinted.com,403.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",1
+svc-okta-insights-scim-sandbox.svc.vinted.com,172.66.2.216,https://svc-okta-insights-scim-sandbox.svc.vinted.com,403.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+svc-okta-insights-scim.svc.vinted.com,162.159.142.220,https://svc-okta-insights-scim.svc.vinted.com,403.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",1
+svc-v-review.svc.vinted.com,162.159.142.220,https://svc-v-review.svc.vinted.com,404.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management, Envoy",0
+test.www.vinted.com,172.66.2.216,https://test.www.vinted.com,200.0,Vinted | Toute la seconde main dans une seule application,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management, DataDome, Envoy, Next.js, Node.js, React, Webpack",0
+testpr.www.vinted.com,162.159.142.220,https://testpr.www.vinted.com,403.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",1
+v-assist-mcp.svc.vinted.com,172.66.2.216,https://v-assist-mcp.svc.vinted.com,403.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",0
+van-creatives-sandbox.vinted.com,3.164.85.11,https://van-creatives-sandbox.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",1
+van-creatives.vinted.com,3.174.255.54,https://van-creatives.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",1
+vcarrier-sorting.svc.vinted.com,162.159.142.220,https://vcarrier-sorting.svc.vinted.com,403.0,,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management",1
+vinted.com,151.101.67.52,http://vinted.com,200.0,"Vinted | Sell and buy clothes, shoes and accessories",cloudflare,fastly,"Cloudflare, Cloudflare Bot Management, DataDome, Envoy, Next.js, Node.js, React, Webpack",1
+web-ui-assets.vinted.com,3.174.255.95,https://web-ui-assets.vinted.com,403.0,,AmazonS3,cloudfront,"Amazon CloudFront, Amazon S3, Amazon Web Services",0
+www.vinted.com,162.159.142.220,https://www.vinted.com,406.0,Time to upgrade your browser | Vinted,cloudflare,cloudflare,"Cloudflare, Cloudflare Bot Management, Envoy",623

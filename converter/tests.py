@@ -107,6 +107,42 @@ class DatasetConverterTests(TestCase):
         self.assertEqual(list(filtered.columns), ["hostname", "status_code", "is_alive"])
         self.assertTrue(all(filtered["is_alive"].astype(bool)))
 
+    def test_important_only_aoves_and_generic_extraction(self):
+        original_text = self.sample_path.read_text(encoding="utf-8")
+        schema_type, tables = extract_datasets(self.raw_data, important_only=True)
+        self.assertEqual(schema_type, "aoves_scan")
+        self.assertEqual(set(tables.keys()), {"important_assets", "hosts", "endpoints"})
+
+        hosts_df = tables["hosts"].df
+        endpoints_df = tables["endpoints"].df
+        assets_df = tables["important_assets"].df
+
+        # Only live hosts and valid non-static endpoints remain
+        self.assertEqual(len(hosts_df), 73)
+        self.assertEqual(len(endpoints_df), 820)
+        self.assertGreaterEqual(len(assets_df), 820)
+        self.assertNotIn("scan_id", hosts_df.columns)
+        self.assertNotIn("depth", endpoints_df.columns)
+        self.assertFalse(endpoints_df["endpoint_status_code"].isin([404, 429]).any())
+        self.assertFalse(endpoints_df["endpoint_content_type"].fillna("").str.startswith(("image/", "font/", "text/css")).any())
+
+        # Generic JSON cleanup drops empty rows, constant columns, all-null columns, and duplicates
+        generic = {
+            "items": [
+                {"env": "prod", "id": 1, "name": "api", "unused": None},
+                {"env": "prod", "id": 1, "name": "api", "unused": None},
+                {"env": "prod", "id": None, "name": None, "unused": None},
+                {"env": "prod", "id": 2, "name": "web", "unused": None},
+            ]
+        }
+        _, g_tables = extract_datasets(generic, important_only=True)
+        gdf = g_tables["items"].df
+        self.assertEqual(len(gdf), 2)
+        self.assertEqual(list(gdf.columns), ["id", "name"])
+
+        # Source JSON file remains completely untouched
+        self.assertEqual(self.sample_path.read_text(encoding="utf-8"), original_text)
+
 
 class DashboardViewsTests(TestCase):
     def setUp(self):
@@ -228,3 +264,19 @@ class DashboardViewsTests(TestCase):
         health = self.client.get("/healthz/")
         self.assertEqual(health.status_code, 200)
         self.assertEqual(health.json()["status"], "ok")
+
+    def test_important_only_api_flow(self):
+        self.client.get("/")
+        source = JsonSource.objects.first()
+        ov = self.client.get(f"/api/sources/{source.id}/overview/?important_only=1")
+        self.assertEqual(ov.status_code, 200)
+        table_keys = [t["key"] for t in ov.json()["tables"]]
+        self.assertEqual(table_keys, ["important_assets", "hosts", "endpoints"])
+
+        prev = self.client.get(f"/api/sources/{source.id}/preview/?important_only=1&table=hosts&page_size=10")
+        self.assertEqual(prev.status_code, 200)
+        self.assertEqual(prev.json()["total_unfiltered"], 73)
+
+        exp = self.client.get(f"/api/sources/{source.id}/export/?important_only=1&table=important_assets&format=csv")
+        self.assertEqual(exp.status_code, 200)
+        self.assertIn("important_assets", exp["Content-Disposition"])

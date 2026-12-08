@@ -93,6 +93,48 @@ def _flatten_dict(d: dict[str, Any], parent_key: str = "", sep: str = ".") -> di
     return items
 
 
+STATIC_ASSET_EXTENSIONS = (
+    ".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico",
+    ".woff", ".woff2", ".ttf", ".otf", ".eot", ".css", ".map",
+)
+STATIC_CONTENT_TYPE_PREFIXES = (
+    "image/", "font/", "text/css", "application/vnd.ms-fontobject",
+)
+NOISE_STATUS_CODES = {404, 429}
+
+
+def _is_important_endpoint(ep: dict[str, Any]) -> bool:
+    """Return True for non-static endpoints with a valid, non-noise HTTP status."""
+    sc = ep.get("status_code")
+    if sc is None or sc in NOISE_STATUS_CODES:
+        return False
+    ct = (ep.get("content_type") or "").lower().split(";")[0].strip()
+    if any(ct.startswith(prefix) for prefix in STATIC_CONTENT_TYPE_PREFIXES):
+        return False
+    url = ep.get("url") or ""
+    path = urlparse(url).path.lower() if isinstance(url, str) else ""
+    if any(path.endswith(ext) for ext in STATIC_ASSET_EXTENSIONS):
+        return False
+    return True
+
+
+def _clean_important_dataframe(df: pd.DataFrame, *, drop_constant: bool = False) -> pd.DataFrame:
+    """Drop empty rows, all-null columns, optional constant columns, and duplicate rows."""
+    if df.empty:
+        return df
+    cleaned = df.replace(r"^\s*$", pd.NA, regex=True).dropna(axis=1, how="all")
+    if cleaned.empty:
+        return cleaned
+    if drop_constant and len(cleaned) > 1 and len(cleaned.columns) > 1:
+        keep_cols = [c for c in cleaned.columns if cleaned[c].dropna().nunique() > 1]
+        if keep_cols:
+            cleaned = cleaned[keep_cols]
+    cleaned = cleaned.dropna(how="all")
+    if cleaned.empty:
+        return cleaned
+    return cleaned.drop_duplicates().reset_index(drop=True)
+
+
 def is_aoves_scan(data: Any) -> bool:
     return (
         isinstance(data, dict)
@@ -101,7 +143,7 @@ def is_aoves_scan(data: Any) -> bool:
     )
 
 
-def _build_aoves_datasets(data: dict[str, Any]) -> dict[str, DatasetTable]:
+def _build_aoves_datasets(data: dict[str, Any], important_only: bool = False) -> dict[str, DatasetTable]:
     scan = data.get("scan") or {}
     summary = data.get("summary") or {}
     hosts = data.get("hosts") or []
@@ -111,6 +153,7 @@ def _build_aoves_datasets(data: dict[str, Any]) -> dict[str, DatasetTable]:
     host_rows: list[dict[str, Any]] = []
     endpoint_rows: list[dict[str, Any]] = []
     combined_rows: list[dict[str, Any]] = []
+    asset_rows: list[dict[str, Any]] = []
 
     for h in hosts:
         if not isinstance(h, dict):
@@ -119,6 +162,61 @@ def _build_aoves_datasets(data: dict[str, Any]) -> dict[str, DatasetTable]:
         technologies = tech.get("technologies") if isinstance(tech.get("technologies"), list) else []
         cnames = tech.get("cnames") if isinstance(tech.get("cnames"), list) else []
         endpoints = h.get("endpoints") if isinstance(h.get("endpoints"), list) else []
+        tech_str = _join_list(technologies) if technologies else None
+        is_alive = bool(h.get("is_alive"))
+
+        if important_only:
+            important_eps = [ep for ep in endpoints if isinstance(ep, dict) and _is_important_endpoint(ep)]
+            if is_alive:
+                host_rows.append({
+                    "hostname": h.get("hostname"),
+                    "ip": h.get("ip"),
+                    "url": h.get("url"),
+                    "status_code": h.get("status_code"),
+                    "title": h.get("title"),
+                    "webserver": tech.get("webserver"),
+                    "cdn": tech.get("cdn"),
+                    "technologies": tech_str,
+                    "endpoints_count": len(important_eps),
+                })
+                asset_rows.append({
+                    "asset_type": "host",
+                    "hostname": h.get("hostname"),
+                    "ip": h.get("ip"),
+                    "url": h.get("url") or h.get("hostname"),
+                    "status_code": h.get("status_code"),
+                    "title": h.get("title"),
+                    "content_type": tech.get("content_type"),
+                    "webserver": tech.get("webserver"),
+                    "cdn": tech.get("cdn"),
+                    "technologies": tech_str,
+                })
+            for ep in important_eps:
+                ep_url = ep.get("url")
+                ep_path = urlparse(ep_url).path if isinstance(ep_url, str) and ep_url else None
+                endpoint_rows.append({
+                    "hostname": h.get("hostname"),
+                    "ip": h.get("ip"),
+                    "endpoint_url": ep_url,
+                    "endpoint_path": ep_path,
+                    "endpoint_status_code": ep.get("status_code"),
+                    "endpoint_content_type": ep.get("content_type"),
+                    "webserver": tech.get("webserver"),
+                    "cdn": tech.get("cdn"),
+                })
+                asset_rows.append({
+                    "asset_type": "endpoint",
+                    "hostname": h.get("hostname"),
+                    "ip": h.get("ip"),
+                    "url": ep_url,
+                    "status_code": ep.get("status_code"),
+                    "title": None,
+                    "content_type": ep.get("content_type"),
+                    "webserver": tech.get("webserver"),
+                    "cdn": tech.get("cdn"),
+                    "technologies": tech_str,
+                })
+            continue
 
         base_host = {
             "hostname": h.get("hostname"),
@@ -136,7 +234,7 @@ def _build_aoves_datasets(data: dict[str, Any]) -> dict[str, DatasetTable]:
             "port": tech.get("port"),
             "final_url": tech.get("final_url"),
             "cnames": _join_list(cnames) if cnames else None,
-            "technologies": _join_list(technologies) if technologies else None,
+            "technologies": tech_str,
             "technologies_count": len(technologies),
             "endpoints_count": len(endpoints),
             "scan_id": scan_id,
@@ -183,6 +281,28 @@ def _build_aoves_datasets(data: dict[str, Any]) -> dict[str, DatasetTable]:
                 "response_size": None,
                 "depth": None,
             }})
+
+    if important_only:
+        return {
+            "important_assets": DatasetTable(
+                key="important_assets",
+                label="Important Assets (Cleaned)",
+                description="Live hosts and valid non-static endpoints with unnecessary noise removed",
+                df=_clean_important_dataframe(pd.DataFrame(asset_rows)),
+            ),
+            "hosts": DatasetTable(
+                key="hosts",
+                label="Important Hosts (Live)",
+                description="Live/reachable hosts with core asset columns only",
+                df=_clean_important_dataframe(pd.DataFrame(host_rows)),
+            ),
+            "endpoints": DatasetTable(
+                key="endpoints",
+                label="Important Endpoints",
+                description="Valid non-static endpoints (excludes null-status, 404/429, images/fonts/CSS)",
+                df=_clean_important_dataframe(pd.DataFrame(endpoint_rows)),
+            ),
+        }
 
     # Build summary / crawl metrics table
     metric_rows: list[dict[str, Any]] = []
@@ -244,10 +364,10 @@ def _discover_generic_arrays(data: Any, prefix: str = "", depth: int = 0) -> lis
     return found
 
 
-def extract_datasets(raw_data: Any) -> tuple[str, dict[str, DatasetTable]]:
+def extract_datasets(raw_data: Any, important_only: bool = False) -> tuple[str, dict[str, DatasetTable]]:
     """Return (schema_type, ordered dict of DatasetTable)."""
     if is_aoves_scan(raw_data):
-        return "aoves_scan", _build_aoves_datasets(raw_data)
+        return "aoves_scan", _build_aoves_datasets(raw_data, important_only=important_only)
 
     arrays = _discover_generic_arrays(raw_data)
     tables: dict[str, DatasetTable] = {}
@@ -259,6 +379,8 @@ def extract_datasets(raw_data: Any) -> tuple[str, dict[str, DatasetTable]]:
                 safe_key = f"{safe_key}_{idx}"
             flat_rows = [_flatten_dict(item) for item in items]
             df = pd.DataFrame(flat_rows)
+            if important_only:
+                df = _clean_important_dataframe(df, drop_constant=True)
             tables[safe_key] = DatasetTable(
                 key=safe_key,
                 label=path,
@@ -269,6 +391,9 @@ def extract_datasets(raw_data: Any) -> tuple[str, dict[str, DatasetTable]]:
         flat = _flatten_dict(raw_data)
         df_wide = pd.DataFrame([flat])
         df_kv = pd.DataFrame([{"key": k, "value": None if v is None else str(v)} for k, v in flat.items()])
+        if important_only:
+            df_wide = _clean_important_dataframe(df_wide)
+            df_kv = _clean_important_dataframe(df_kv)
         tables["flattened"] = DatasetTable(
             key="flattened",
             label="Flattened Object (Wide)",
@@ -334,7 +459,11 @@ def compute_analytics(raw_data: Any, schema_type: str, tables: dict[str, Dataset
         if not content_types and "endpoint_content_type" in endpoints_df.columns:
             content_types = endpoints_df["endpoint_content_type"].dropna().astype(str).value_counts().head(12).to_dict()
 
-        live_hosts = int(hosts_df["is_alive"].fillna(False).astype(bool).sum()) if "is_alive" in hosts_df.columns else 0
+        live_hosts = (
+            int(hosts_df["is_alive"].fillna(False).astype(bool).sum())
+            if "is_alive" in hosts_df.columns
+            else len(hosts_df)
+        )
         total_hosts = len(hosts_df)
 
         return {
