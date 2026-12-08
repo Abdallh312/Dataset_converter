@@ -34,6 +34,18 @@ def _is_important_only(request: HttpRequest) -> bool:
     return request.GET.get("important_only", "").strip().lower() in ("1", "true", "yes")
 
 
+def _parse_bool_param(value: str | None, *, default: bool) -> bool:
+    """Parse boolean query parameter with a fallback default."""
+    if value is None or value.strip() == "":
+        return default
+    normalized = value.strip().lower()
+    if normalized in ("1", "true", "yes", "on"):
+        return True
+    if normalized in ("0", "false", "no", "off"):
+        return False
+    return default
+
+
 def _get_source_bytes(source: JsonSource) -> bytes:
     if source.raw_content is not None:
         return bytes(source.raw_content)
@@ -355,6 +367,19 @@ def export_dataset(request: HttpRequest, source_id: int) -> HttpResponse:
 
     base_df = tables[table_key].df
     search, column_filters, selected_columns, null_mode, null_value = _extract_filter_params(request)
+    if "null_mode" not in request.GET:
+        null_mode = "replace"
+        null_value = request.GET.get("null_value", "null")
+
+    shuffle = _parse_bool_param(request.GET.get("shuffle"), default=True)
+    seed_raw = request.GET.get("seed", "").strip()
+    shuffle_seed: int | None = None
+    if seed_raw:
+        try:
+            shuffle_seed = int(seed_raw)
+        except ValueError:
+            return JsonResponse({"error": "Invalid integer 'seed' parameter."}, status=400)
+
     export_df = filter_dataframe(
         base_df,
         search=search,
@@ -374,6 +399,8 @@ def export_dataset(request: HttpRequest, source_id: int) -> HttpResponse:
         table_name=table_key,
         null_mode=null_mode,
         null_value=null_value,
+        shuffle=shuffle,
+        seed=shuffle_seed,
     )
 
     stem = Path(source.name).stem.split(" ")[0]
@@ -402,6 +429,8 @@ def export_dataset(request: HttpRequest, source_id: int) -> HttpResponse:
             "columns": selected_columns,
             "null_mode": null_mode,
             "null_value": null_value if null_mode == "replace" else None,
+            "shuffled": shuffle,
+            "shuffle_seed": shuffle_seed,
         }),
     )
 
@@ -474,6 +503,7 @@ def api_history(request: HttpRequest) -> JsonResponse:
                 "column_count": r.column_count,
                 "null_mode": r.null_mode,
                 "null_value": r.null_value,
+                "shuffled": bool(json.loads(r.filters_json or "{}").get("shuffled", False)),
                 "created_at": r.created_at.strftime("%Y-%m-%d %H:%M UTC"),
             }
             for r in records

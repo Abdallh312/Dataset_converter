@@ -571,19 +571,35 @@ def filter_dataframe(
     return result
 
 
+def shuffle_dataframe(
+    df: pd.DataFrame,
+    shuffle: bool = False,
+    seed: int | None = None,
+) -> pd.DataFrame:
+    """Randomly reorder DataFrame rows when shuffle is True."""
+    if not shuffle or len(df) <= 1:
+        return df
+    return df.sample(frac=1, random_state=seed).reset_index(drop=True)
+
+
 def apply_null_replacement(
     df: pd.DataFrame,
     null_mode: str = "keep",
     null_value: str = "",
 ) -> pd.DataFrame:
-    """Replace missing/null values across all columns when null_mode == 'replace'."""
+    """Replace missing/null and blank/whitespace values across all columns when null_mode == 'replace'."""
     if null_mode != "replace":
         return df
 
     result = df.copy()
     for col in result.columns:
         s = result[col]
-        if not s.isna().any():
+        is_na = s.isna()
+        is_blank_str = pd.Series(False, index=s.index)
+        if pd.api.types.is_object_dtype(s) or pd.api.types.is_string_dtype(s):
+            is_blank_str = s.map(lambda v: isinstance(v, str) and v.strip() == "")
+        mask = is_na | is_blank_str
+        if not mask.any():
             continue
         # Preserve clean integer formatting for float columns that only hold whole numbers + NaN
         if pd.api.types.is_float_dtype(s):
@@ -594,7 +610,7 @@ def apply_null_replacement(
                 obj = s.astype(object)
         else:
             obj = s.astype(object)
-        result[col] = obj.where(pd.notna(obj), null_value)
+        result[col] = obj.where(~mask, null_value)
     return result
 
 
@@ -640,16 +656,23 @@ def export_dataframe(
     table_name: str = "dataset",
     null_mode: str = "keep",
     null_value: str = "",
+    shuffle: bool = False,
+    seed: int | None = None,
 ) -> tuple[bytes, str, str]:
     """Convert DataFrame to target dataset format and return (bytes, ext, mime)."""
     if fmt not in SUPPORTED_FORMATS:
         raise ValueError(f"Unsupported format: {fmt}")
 
     meta = SUPPORTED_FORMATS[fmt]
+    df = shuffle_dataframe(df, shuffle=shuffle, seed=seed)
     df = apply_null_replacement(df, null_mode=null_mode, null_value=null_value)
     if extra_sheets:
         extra_sheets = {
-            k: apply_null_replacement(v, null_mode=null_mode, null_value=null_value)
+            k: apply_null_replacement(
+                shuffle_dataframe(v, shuffle=shuffle, seed=seed),
+                null_mode=null_mode,
+                null_value=null_value,
+            )
             for k, v in extra_sheets.items()
         }
 

@@ -243,22 +243,28 @@
           </div>
         </div>
 
-        <!-- Step 3: Null Value Replacement + Big Convert CTA -->
+        <!-- Step 3: Null Value Replacement, Shuffle Toggle + Big Convert CTA -->
         <div class="soft-panel p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-2 flex-1">
-            <div class="text-xs font-semibold uppercase tracking-wider muted-text">4. Null / Empty Values in Output File
+            <div class="text-xs font-semibold uppercase tracking-wider muted-text">4. Blank / Null Fields &amp; Row Order in Output File
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" class="pill-btn null-pill active" data-mode="keep" data-val="">Keep null</button>
+              <button type="button" class="pill-btn null-pill active" data-mode="replace" data-val="null">null</button>
               <button type="button" class="pill-btn null-pill" data-mode="replace" data-val="N/A">N/A</button>
               <button type="button" class="pill-btn null-pill" data-mode="replace" data-val="NULL">NULL</button>
               <button type="button" class="pill-btn null-pill" data-mode="replace" data-val="0">0</button>
               <button type="button" class="pill-btn null-pill" data-mode="replace" data-val="-">-</button>
               <button type="button" class="pill-btn null-pill" data-mode="replace" data-val="unknown">unknown</button>
               <button type="button" class="pill-btn null-pill" data-mode="replace" data-val="">Empty ("")</button>
-              <input id="nullCustomInput" type="text" placeholder="Or type custom..."
+              <button type="button" class="pill-btn null-pill" data-mode="keep" data-val="">Keep empty</button>
+              <input id="nullCustomInput" type="text" value="null" placeholder="Or type custom..."
                 class="soft-input px-3 text-xs w-40" />
             </div>
+            <label class="inline-flex items-center gap-2 text-xs cursor-pointer pt-1">
+              <input id="shuffleRowsCheck" type="checkbox" checked class="w-4 h-4 accent-blue-600" />
+              <span class="font-medium">Shuffle rows when converting</span>
+              <span class="muted-text">(randomizes row order in exported output; source JSON unchanged)</span>
+            </label>
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -484,8 +490,9 @@
             selectedColumns: [],
               filters: { },
     search: "",
-      nullMode: "keep",
-        nullValue: "",
+      nullMode: "replace",
+        nullValue: "null",
+          shuffle: true,
           page: 1,
             pageSize: 25,
               charts: { },
@@ -865,7 +872,8 @@
       }
 
       container.innerHTML = items.map((r) => {
-        const nullLabel = r.null_mode === "replace" ? `Null -> "${r.null_value === "" ? "(empty)" : escapeHtml(r.null_value)}"` : "Nulls kept";
+        const nullLabel = r.null_mode === "replace" ? `Blanks/Null -> "${r.null_value === "" ? "(empty)" : escapeHtml(r.null_value)}"` : "Nulls kept";
+        const orderLabel = r.shuffled ? "Shuffled" : "Original order";
         return `
           <div class="soft-panel p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div class="space-y-1">
@@ -877,6 +885,8 @@
                 <span>${r.row_count.toLocaleString()} rows × ${r.column_count} cols</span>
                 <span>•</span>
                 <span>${nullLabel}</span>
+                <span>•</span>
+                <span>${orderLabel}</span>
               </div>
               <div class="flex flex-wrap items-center gap-2 pt-1">
                 <span class="text-xs px-2 py-0.5 rounded-md border font-medium" style="border-color: var(--border-strong); background-color: var(--bg-card);">
@@ -1004,6 +1014,10 @@
       loadOverview();
     });
 
+    document.getElementById("shuffleRowsCheck").addEventListener("change", (e) => {
+      state.shuffle = e.target.checked;
+    });
+
     document.getElementById("sourceSelect").addEventListener("change", (e) => {
       state.sourceId = Number(e.target.value);
       loadOverview();
@@ -1069,6 +1083,7 @@
       if (!state.sourceId || !state.activeTable) return;
       const params = buildQueryParams(true);
       params.set("format", state.selectedFormat);
+      params.set("shuffle", state.shuffle ? "1" : "0");
       if (document.getElementById("allTablesCheck").checked) {
         params.set("all_tables", "1");
       }

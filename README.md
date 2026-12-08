@@ -59,3 +59,11 @@ waitress-serve --listen=0.0.0.0:8000 config.wsgi:application
 ```bash
 python manage.py check --deploy
 ```
+
+### Deploying to Vercel
+Vercel natively detects Django via `manage.py`, `pyproject.toml` (`config.wsgi:application`), and UTF-8 `requirements.txt`. Configure these Environment Variables in your Vercel project settings:
+- `DEBUG=False`
+- `SECRET_KEY`: 50+ character random string
+- `DATABASE_URL`: Supabase / PostgreSQL connection URI (required for persistent storage on serverless functions)
+- Optional Supabase Storage mirroring: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_BUCKET`
+- Optional if an older Vercel project hits a 250 MB function size limit: `VERCEL_SUPPORT_LARGE_FUNCTIONS=1`

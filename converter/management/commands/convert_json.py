@@ -1,3 +1,4 @@
+import argparse
 import json
 from pathlib import Path
 
@@ -31,8 +32,25 @@ class Command(BaseCommand):
         parser.add_argument(
             "--null-value",
             type=str,
+            default="null",
+            help="Replace null/blank values with this string in the output dataset (default: 'null')",
+        )
+        parser.add_argument(
+            "--keep-null",
+            action="store_true",
+            help="Keep null/blank values as-is instead of replacing them",
+        )
+        parser.add_argument(
+            "--shuffle",
+            action=argparse.BooleanOptionalAction,
+            default=True,
+            help="Shuffle rows when converting (enabled by default; pass --no-shuffle to disable)",
+        )
+        parser.add_argument(
+            "--seed",
+            type=int,
             default=None,
-            help="Replace null/missing values with this string in the output dataset",
+            help="Optional random seed for reproducible row shuffling",
         )
         parser.add_argument(
             "--important-only",
@@ -55,8 +73,10 @@ class Command(BaseCommand):
         stem = input_path.stem
         prefix = f"{stem}_important" if important_only else stem
 
-        null_mode = "replace" if options["null_value"] is not None else "keep"
-        null_value = options["null_value"] or ""
+        null_mode = "keep" if options["keep_null"] else "replace"
+        null_value = "" if options["keep_null"] else options["null_value"]
+        shuffle = bool(options["shuffle"])
+        seed = options["seed"]
 
         target_tables = options["tables"] or list(tables.keys())
         for fmt in options["formats"]:
@@ -73,6 +93,8 @@ class Command(BaseCommand):
                     table_name=first_key,
                     null_mode=null_mode,
                     null_value=null_value,
+                    shuffle=shuffle,
+                    seed=seed,
                 )
                 out_file = out_dir / f"{prefix}_dataset.{ext}"
                 out_file.write_bytes(data_bytes)
@@ -87,6 +109,8 @@ class Command(BaseCommand):
                         table_name=tkey,
                         null_mode=null_mode,
                         null_value=null_value,
+                        shuffle=shuffle,
+                        seed=seed,
                     )
                     suffix = tkey if not (important_only and tkey == "important_assets") else "assets"
                     out_file = out_dir / f"{prefix}_{suffix}.{ext}"

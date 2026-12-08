@@ -7,15 +7,18 @@ from pathlib import Path
 import pandas as pd
 from django.conf import settings
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.management import call_command
 from django.test import Client, TestCase
 
 from converter.models import ConversionRecord, JsonSource
 from converter.services.dataset_converter import (
     SUPPORTED_FORMATS,
+    apply_null_replacement,
     compute_analytics,
     export_dataframe,
     extract_datasets,
     filter_dataframe,
+    shuffle_dataframe,
 )
 
 
@@ -280,3 +283,96 @@ class DashboardViewsTests(TestCase):
         exp = self.client.get(f"/api/sources/{source.id}/export/?important_only=1&table=important_assets&format=csv")
         self.assertEqual(exp.status_code, 200)
         self.assertIn("important_assets", exp["Content-Disposition"])
+
+    def test_shuffle_and_blank_field_replacement_service_and_exports(self):
+        df = pd.DataFrame([
+            {"id": 1, "name": "alpha", "note": "", "score": 10.0},
+            {"id": 2, "name": "beta", "note": "   ", "score": None},
+            {"id": 3, "name": "gamma", "note": None, "score": 30.0},
+            {"id": 4, "name": "delta", "note": "ok", "score": 40.0},
+            {"id": 5, "name": "epsilon", "note": "", "score": 50.0},
+            {"id": 6, "name": "zeta", "note": "valid", "score": 60.0},
+        ])
+
+        replaced = apply_null_replacement(df, null_mode="replace", null_value="null")
+        self.assertEqual(replaced["note"].tolist(), ["null", "null", "null", "ok", "null", "valid"])
+        self.assertEqual(replaced["score"].tolist(), [10, "null", 30, 40, 50, 60])
+
+        unshuffled = shuffle_dataframe(df, shuffle=False)
+        self.assertEqual(unshuffled["id"].tolist(), [1, 2, 3, 4, 5, 6])
+
+        shuffled_a = shuffle_dataframe(df, shuffle=True, seed=42)
+        shuffled_b = shuffle_dataframe(df, shuffle=True, seed=42)
+        self.assertEqual(shuffled_a["id"].tolist(), shuffled_b["id"].tolist())
+        self.assertEqual(sorted(shuffled_a["id"].tolist()), [1, 2, 3, 4, 5, 6])
+        self.assertNotEqual(shuffled_a["id"].tolist(), [1, 2, 3, 4, 5, 6])
+
+        csv_bytes, _, _ = export_dataframe(
+            df,
+            fmt="csv",
+            null_mode="replace",
+            null_value="null",
+            shuffle=True,
+            seed=42,
+        )
+        parsed = pd.read_csv(io.BytesIO(csv_bytes), keep_default_na=False)
+        self.assertEqual(parsed["id"].tolist(), shuffled_a["id"].tolist())
+        self.assertNotIn("", parsed["note"].tolist())
+        self.assertIn("null", parsed["note"].tolist())
+        self.assertIn("null", parsed["score"].tolist())
+
+    def test_export_defaults_and_shuffle_toggle_api_and_cli(self):
+        payload = json.dumps({
+            "items": [
+                {"id": i, "label": "" if i % 2 == 0 else f"item-{i}", "extra": None if i % 3 == 0 else "v"}
+                for i in range(1, 21)
+            ]
+        }).encode("utf-8")
+        uploaded = SimpleUploadedFile("blanks_test.json", payload, content_type="application/json")
+        up_resp = self.client.post("/upload/", {"file": uploaded})
+        self.assertEqual(up_resp.status_code, 200)
+        src_id = up_resp.json()["id"]
+
+        # Dashboard renders shuffle checked and null active by default
+        dash = self.client.get("/")
+        self.assertContains(dash, 'id="shuffleRowsCheck" type="checkbox" checked')
+        self.assertContains(dash, 'data-mode="replace" data-val="null"')
+
+        # Default export shuffles rows and replaces blanks/nulls with "null"
+        exp_default = self.client.get(f"/api/sources/{src_id}/export/?table=items&format=csv&seed=7")
+        self.assertEqual(exp_default.status_code, 200)
+        df_default = pd.read_csv(io.BytesIO(exp_default.content), keep_default_na=False)
+        self.assertEqual(len(df_default), 20)
+        self.assertNotEqual(df_default["id"].tolist(), list(range(1, 21)))
+        self.assertNotIn("", df_default["label"].tolist())
+        self.assertIn("null", df_default["label"].tolist())
+        self.assertIn("null", df_default["extra"].tolist())
+
+        # Explicit shuffle=0 & null_mode=keep preserves order and keeps blanks/nulls
+        exp_orig = self.client.get(f"/api/sources/{src_id}/export/?table=items&format=csv&shuffle=0&null_mode=keep")
+        self.assertEqual(exp_orig.status_code, 200)
+        df_orig = pd.read_csv(io.BytesIO(exp_orig.content), keep_default_na=False)
+        self.assertEqual(df_orig["id"].tolist(), list(range(1, 21)))
+        self.assertIn("", df_orig["label"].tolist())
+
+        # History tracks shuffled flag
+        hist = self.client.get("/api/history/").json()["history"]
+        by_src = [h for h in hist if h["source_id"] == src_id]
+        self.assertTrue(any(h["shuffled"] is True for h in by_src))
+        self.assertTrue(any(h["shuffled"] is False for h in by_src))
+
+        # CLI convert_json defaults to shuffle + null replacement and supports --no-shuffle / --keep-null
+        with tempfile.TemporaryDirectory() as tmpdir:
+            json_path = Path(tmpdir) / "cli_test.json"
+            json_path.write_bytes(payload)
+            out_default = Path(tmpdir) / "out_default"
+            call_command("convert_json", str(json_path), "--output-dir", str(out_default), "--formats", "csv", "--seed", "7")
+            cli_df = pd.read_csv(out_default / "cli_test_items.csv", keep_default_na=False)
+            self.assertNotEqual(cli_df["id"].tolist(), list(range(1, 21)))
+            self.assertIn("null", cli_df["label"].tolist())
+
+            out_plain = Path(tmpdir) / "out_plain"
+            call_command("convert_json", str(json_path), "--output-dir", str(out_plain), "--formats", "csv", "--no-shuffle", "--keep-null")
+            cli_plain = pd.read_csv(out_plain / "cli_test_items.csv", keep_default_na=False)
+            self.assertEqual(cli_plain["id"].tolist(), list(range(1, 21)))
+            self.assertIn("", cli_plain["label"].tolist())

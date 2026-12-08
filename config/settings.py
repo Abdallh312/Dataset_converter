@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 import os
 import sys
+import tempfile
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
@@ -37,6 +38,7 @@ def _env_list(name: str) -> list[str]:
 
 
 TESTING = 'test' in sys.argv
+IS_VERCEL = _env_bool('VERCEL', default=False) or bool(os.getenv('VERCEL_URL', '').strip())
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
@@ -56,9 +58,14 @@ for _platform_host in (
     os.getenv('RENDER_EXTERNAL_HOSTNAME', '').strip(),
     os.getenv('RAILWAY_PUBLIC_DOMAIN', '').strip(),
     f"{os.getenv('FLY_APP_NAME', '').strip()}.fly.dev" if os.getenv('FLY_APP_NAME', '').strip() else '',
+    os.getenv('VERCEL_URL', '').strip(),
+    os.getenv('VERCEL_BRANCH_URL', '').strip(),
+    os.getenv('VERCEL_PROJECT_PRODUCTION_URL', '').strip(),
 ):
     if _platform_host and _platform_host not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(_platform_host)
+if IS_VERCEL and '.vercel.app' not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append('.vercel.app')
 if not ALLOWED_HOSTS:
     ALLOWED_HOSTS = ['localhost', '127.0.0.1'] + (['0.0.0.0'] if DEBUG else [])
 
@@ -69,6 +76,8 @@ if not CSRF_TRUSTED_ORIGINS:
         for host in ALLOWED_HOSTS
         if host not in ('localhost', '127.0.0.1', '0.0.0.0', '*') and not host.startswith('.')
     ]
+    if IS_VERCEL and 'https://*.vercel.app' not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append('https://*.vercel.app')
 
 
 # Application definition
@@ -143,13 +152,18 @@ if DATABASE_URL:
     }
     ACTIVE_DB_LABEL = f'Supabase PostgreSQL ({parsed_db.hostname})'
 else:
+    sqlite_path = Path(tempfile.gettempdir()) / 'db.sqlite3' if IS_VERCEL else BASE_DIR / 'db.sqlite3'
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': sqlite_path,
         }
     }
-    ACTIVE_DB_LABEL = 'Local SQLite (Waiting for Supabase .env)'
+    ACTIVE_DB_LABEL = (
+        'Ephemeral /tmp SQLite (Set DATABASE_URL on Vercel)'
+        if IS_VERCEL
+        else 'Local SQLite (Waiting for Supabase .env)'
+    )
 
 SUPABASE_URL = os.getenv('SUPABASE_URL', '').strip()
 SUPABASE_PUBLISHABLE_KEY = os.getenv('SUPABASE_PUBLISHABLE_KEY', '').strip()
@@ -201,7 +215,7 @@ STORAGES = {
     },
     'staticfiles': {
         'BACKEND': (
-            'whitenoise.storage.CompressedManifestStaticFilesStorage'
+            'whitenoise.storage.CompressedStaticFilesStorage'
             if not DEBUG and not TESTING
             else 'django.contrib.staticfiles.storage.StaticFilesStorage'
         ),
@@ -209,9 +223,9 @@ STORAGES = {
 }
 
 MEDIA_URL = 'media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+MEDIA_ROOT = Path(tempfile.gettempdir()) / 'json-dataset-studio-media' if IS_VERCEL else BASE_DIR / 'media'
 SAMPLE_DATA_DIR = BASE_DIR / 'sample_data'
-EXPORTS_DIR = BASE_DIR / 'exports'
+EXPORTS_DIR = Path(tempfile.gettempdir()) / 'json-dataset-studio-exports' if IS_VERCEL else BASE_DIR / 'exports'
 DATA_UPLOAD_MAX_MEMORY_SIZE = 52428800  # 50 MB
 FILE_UPLOAD_MAX_MEMORY_SIZE = 52428800  # 50 MB
 
