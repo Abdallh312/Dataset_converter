@@ -1,0 +1,4443 @@
+{
+  "tool": "AOVES",
+  "export_version": 1,
+  "exported_at": "2026-12-07T21:31:47.989369+00:00",
+  "scan": {
+    "id": 2,
+    "target_domain": "waymo.com",
+    "status": "completed",
+    "depth": 2,
+    "started_at": "2026-12-07T21:22:15.981822Z",
+    "finished_at": "2026-12-07T21:28:31.953427Z",
+    "stats": {
+      "stage": "done",
+      "elapsed_seconds": 375.9,
+      "subdomains": 20,
+      "live_hosts": 19,
+      "crawl": {
+        "urls_queued": 556,
+        "urls_fetched": 542,
+        "fetch_errors": 13,
+        "robots_blocked": 1,
+        "out_of_scope_links": 5337,
+        "skipped_max_pages": 0,
+        "status_codes": {
+          "200": 460,
+          "301": 53,
+          "302": 12,
+          "404": 16,
+          "405": 1
+        },
+        "content_types": {
+          "text/html": 383,
+          "text/javascript": 84,
+          "text/plain": 63,
+          "text/css": 4,
+          "font/woff": 3,
+          "font/woff2": 2,
+          "application/json": 1,
+          "image/png": 1,
+          "image/svg+xml": 1
+        }
+      },
+      "endpoints": 555,
+      "hosts_found_by_crawler": 0,
+      "total_hosts": 20
+    },
+    "error": null
+  },
+  "summary": {
+    "hosts": 20,
+    "live_hosts": 19,
+    "endpoints": 555,
+    "technologies": [
+      "Contentful",
+      "Google Cloud",
+      "Google Cloud Load Balancing",
+      "Google Cloud Trace",
+      "HSTS",
+      "HTTP/3"
+    ]
+  },
+  "hosts": [
+    {
+      "hostname": "app.waymo.com",
+      "ip": "142.250.74.174",
+      "is_alive": true,
+      "url": "https://app.waymo.com",
+      "status_code": 404,
+      "title": "Error 404 (Not Found)!!1",
+      "tech": {
+        "technologies": [
+          "HTTP/3"
+        ],
+        "webserver": "sffe",
+        "content_type": "text/html",
+        "content_length": 1561,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443"
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://app.waymo.com/",
+          "status_code": 404,
+          "content_type": "text/html",
+          "response_size": 1561,
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "hostname": "assets.waymo.com",
+      "ip": "142.251.209.78",
+      "is_alive": true,
+      "url": "https://assets.waymo.com",
+      "status_code": 404,
+      "title": "Error 404 (Not Found)!!1",
+      "tech": {
+        "technologies": [
+          "HTTP/3"
+        ],
+        "content_type": "text/html",
+        "content_length": 1561,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443",
+        "cnames": [
+          "www3.l.google.com"
+        ]
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://assets.waymo.com/",
+          "status_code": 404,
+          "content_type": "text/html",
+          "response_size": 1561,
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "hostname": "blog.waymo.com",
+      "ip": "142.251.209.78",
+      "is_alive": true,
+      "url": "https://blog.waymo.com",
+      "status_code": 200,
+      "title": "Waypoint - The official Waymo blog",
+      "tech": {
+        "technologies": [
+          "Contentful",
+          "Google Cloud",
+          "Google Cloud Load Balancing",
+          "Google Cloud Trace",
+          "HSTS",
+          "HTTP/3"
+        ],
+        "webserver": "Google Frontend",
+        "content_type": "text/html",
+        "content_length": 146495,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443",
+        "final_url": "https://waymo.com/blog/",
+        "cnames": [
+          "www3.l.google.com"
+        ]
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://blog.waymo.com/",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 57,
+          "depth": 0
+        },
+        {
+          "url": "https://blog.waymo.com/2022/06/why-i-ride-with-waymo-candace",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 94,
+          "depth": 2
+        }
+      ]
+    },
+    {
+      "hostname": "brand.waymo.com",
+      "ip": "192.178.194.139",
+      "is_alive": true,
+      "url": "https://brand.waymo.com",
+      "status_code": 404,
+      "title": "Error 404 (Not Found)!!1",
+      "tech": {
+        "technologies": [
+          "HTTP/3"
+        ],
+        "content_type": "text/html",
+        "content_length": 1561,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443",
+        "cnames": [
+          "www3.l.google.com"
+        ]
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://brand.waymo.com/",
+          "status_code": 404,
+          "content_type": "text/html",
+          "response_size": 1561,
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "hostname": "business-autopush.waymo.com",
+      "ip": "142.251.127.129",
+      "is_alive": true,
+      "url": "https://business-autopush.waymo.com",
+      "status_code": 200,
+      "title": "business-autopush.waymo.com - Google Single Sign On: Sign into corp",
+      "tech": {
+        "technologies": [
+          "HSTS"
+        ],
+        "webserver": "ESF",
+        "content_type": "text/html",
+        "content_length": 14014,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443",
+        "final_url": "https://login.corp.google.com/request?authLevel=2000000&c=1&d=https%3A%2F%2Fbusiness-autopush.waymo.com%2F%3Fupxsrf%3DAM2vRLmXTBP-xFNqzsmJaMRYwuerUYsI8BpFEK_rbx2IOXqLvw%253A1796678575946&maxAge=1200&s=business-autopush.waymo.com%3A443%2Fuberproxy%2F",
+        "cnames": [
+          "uberproxy.l.google.com"
+        ]
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://business-autopush.waymo.com/",
+          "status_code": 302,
+          "content_type": "text/html",
+          "response_size": 0,
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "hostname": "business-staging.waymo.com",
+      "ip": "142.251.127.129",
+      "is_alive": true,
+      "url": "https://business-staging.waymo.com",
+      "status_code": 200,
+      "title": "business-staging.waymo.com - Google Single Sign On: Sign into corp",
+      "tech": {
+        "technologies": [
+          "HSTS"
+        ],
+        "webserver": "ESF",
+        "content_type": "text/html",
+        "content_length": 14003,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443",
+        "final_url": "https://login.corp.google.com/request?authLevel=2000000&c=1&d=https%3A%2F%2Fbusiness-staging.waymo.com%2F%3Fupxsrf%3DAM2vRLmyfXNAP4cwWmV8VMNlE_3UUqX5aN09x81junesYppTgg%253A1796678575951&maxAge=1200&s=business-staging.waymo.com%3A443%2Fuberproxy%2F",
+        "cnames": [
+          "uberproxy.l.google.com"
+        ]
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://business-staging.waymo.com/",
+          "status_code": 302,
+          "content_type": "text/html",
+          "response_size": 0,
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "hostname": "business.waymo.com",
+      "ip": "142.251.209.78",
+      "is_alive": true,
+      "url": "https://business.waymo.com",
+      "status_code": 200,
+      "title": "Waymo for Business | Admin sign in",
+      "tech": {
+        "technologies": [
+          "HTTP/3"
+        ],
+        "webserver": "ESF",
+        "content_type": "text/html",
+        "content_length": 60289,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443",
+        "cnames": [
+          "www3.l.google.com"
+        ]
+      },
+      "source": "subfinder",
+      "endpoints": []
+    },
+    {
+      "hostname": "butterduck.waymo.com",
+      "ip": null,
+      "is_alive": false,
+      "url": null,
+      "status_code": null,
+      "title": null,
+      "tech": {},
+      "source": "subfinder",
+      "endpoints": []
+    },
+    {
+      "hostname": "community.waymo.com",
+      "ip": "192.178.202.121",
+      "is_alive": true,
+      "url": "https://community.waymo.com",
+      "status_code": 200,
+      "title": "Waymo - Self-Driving Cars - Autonomous Vehicles - Ride-Hail",
+      "tech": {
+        "technologies": [
+          "Contentful",
+          "Google Cloud",
+          "Google Cloud Load Balancing",
+          "Google Cloud Trace",
+          "HSTS",
+          "HTTP/3"
+        ],
+        "webserver": "Google Frontend",
+        "content_type": "text/html",
+        "content_length": 361247,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443",
+        "final_url": "https://waymo.com/",
+        "cnames": [
+          "ghs.googlehosted.com"
+        ]
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://community.waymo.com/",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 52,
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "hostname": "corp.waymo.com",
+      "ip": "142.250.178.14",
+      "is_alive": true,
+      "url": "https://corp.waymo.com",
+      "status_code": 404,
+      "title": "Error 404 (Not Found)!!1",
+      "tech": {
+        "technologies": [
+          "HTTP/3"
+        ],
+        "content_type": "text/html",
+        "content_length": 1561,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443",
+        "cnames": [
+          "www3.l.google.com"
+        ]
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://corp.waymo.com/",
+          "status_code": 404,
+          "content_type": "text/html",
+          "response_size": 1561,
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "hostname": "developers.waymo.com",
+      "ip": "142.251.209.78",
+      "is_alive": true,
+      "url": "https://developers.waymo.com",
+      "status_code": 404,
+      "title": "Restricted content  |  Waymo Partner Documentation",
+      "tech": {
+        "technologies": [
+          "Google Cloud",
+          "Google Cloud Load Balancing",
+          "Google Cloud Trace",
+          "HSTS",
+          "HTTP/3"
+        ],
+        "webserver": "Google Frontend",
+        "content_type": "text/html",
+        "content_length": 22602,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443",
+        "cnames": [
+          "www3.l.google.com"
+        ]
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://developers.waymo.com/",
+          "status_code": 404,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "hostname": "fleetsuite-autopush.waymo.com",
+      "ip": "142.251.209.78",
+      "is_alive": true,
+      "url": "https://fleetsuite-autopush.waymo.com",
+      "status_code": 404,
+      "title": "Error 404 (Not Found)!!1",
+      "tech": {
+        "technologies": [
+          "HTTP/3"
+        ],
+        "content_type": "text/html",
+        "content_length": 1561,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443",
+        "cnames": [
+          "www3.l.google.com"
+        ]
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://fleetsuite-autopush.waymo.com/",
+          "status_code": 404,
+          "content_type": "text/html",
+          "response_size": 1561,
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "hostname": "fleetsuite-canary.waymo.com",
+      "ip": "142.251.209.78",
+      "is_alive": true,
+      "url": "https://fleetsuite-canary.waymo.com",
+      "status_code": 404,
+      "title": "Error 404 (Not Found)!!1",
+      "tech": {
+        "technologies": [
+          "HTTP/3"
+        ],
+        "content_type": "text/html",
+        "content_length": 1561,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443",
+        "cnames": [
+          "www3.l.google.com"
+        ]
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://fleetsuite-canary.waymo.com/",
+          "status_code": 404,
+          "content_type": "text/html",
+          "response_size": 1561,
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "hostname": "fleetsuite-staging.waymo.com",
+      "ip": "142.250.181.206",
+      "is_alive": true,
+      "url": "https://fleetsuite-staging.waymo.com",
+      "status_code": 404,
+      "title": "Error 404 (Not Found)!!1",
+      "tech": {
+        "technologies": [
+          "HTTP/3"
+        ],
+        "webserver": "ESF",
+        "content_type": "text/html",
+        "content_length": 1652,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443"
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://fleetsuite-staging.waymo.com/",
+          "status_code": 404,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "hostname": "fleetsuite.waymo.com",
+      "ip": "172.217.20.110",
+      "is_alive": true,
+      "url": "https://fleetsuite.waymo.com",
+      "status_code": 404,
+      "title": "Error 404 (Not Found)!!1",
+      "tech": {
+        "technologies": [
+          "HTTP/3"
+        ],
+        "webserver": "ESF",
+        "content_type": "text/html",
+        "content_length": 1652,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443"
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://fleetsuite.waymo.com/",
+          "status_code": 404,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "hostname": "help.waymo.com",
+      "ip": "192.178.194.100",
+      "is_alive": true,
+      "url": "https://help.waymo.com",
+      "status_code": 404,
+      "title": "Error 404 (Not Found)!!1",
+      "tech": {
+        "technologies": [
+          "HTTP/3"
+        ],
+        "content_type": "text/html",
+        "content_length": 1561,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443",
+        "cnames": [
+          "www3.l.google.com"
+        ]
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://help.waymo.com/",
+          "status_code": 404,
+          "content_type": "text/html",
+          "response_size": 1561,
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "hostname": "support.waymo.com",
+      "ip": "192.178.194.101",
+      "is_alive": true,
+      "url": "https://support.waymo.com",
+      "status_code": 404,
+      "title": "Error 404 (Not Found)!!1",
+      "tech": {
+        "technologies": [
+          "HTTP/3"
+        ],
+        "content_type": "text/html",
+        "content_length": 1561,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443",
+        "cnames": [
+          "www3.l.google.com"
+        ]
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://support.waymo.com/",
+          "status_code": 404,
+          "content_type": "text/html",
+          "response_size": 1561,
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "hostname": "waymo.com",
+      "ip": "142.250.181.142",
+      "is_alive": true,
+      "url": "https://waymo.com",
+      "status_code": 200,
+      "title": "Waymo - Self-Driving Cars - Autonomous Vehicles - Ride-Hail",
+      "tech": {
+        "technologies": [
+          "Contentful",
+          "Google Cloud",
+          "Google Cloud Load Balancing",
+          "Google Cloud Trace",
+          "HSTS",
+          "HTTP/3"
+        ],
+        "webserver": "Google Frontend",
+        "content_type": "text/html",
+        "content_length": 361247,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443"
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "http://waymo.com/media-resources",
+          "status_code": 302,
+          "content_type": "text/html",
+          "response_size": 0,
+          "depth": 1
+        },
+        {
+          "url": "http://waymo.com/support",
+          "status_code": 302,
+          "content_type": "text/html",
+          "response_size": 0,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 361247,
+          "depth": 0
+        },
+        {
+          "url": "https://waymo.com/about/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 272590,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/api/consent.record",
+          "status_code": 405,
+          "content_type": "application/json",
+          "response_size": 46,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/%23noiseFilter",
+          "status_code": 404,
+          "content_type": "text/html",
+          "response_size": 298,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/0S2NnzBx.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 399,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/B2yb7Nzy.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 464,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/B593kGKK.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 9547,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/B70XiDJ7.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 462,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/B98SSm-s.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1125,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/BAtiZjgL.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/BDRbWl5k.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 275,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/BJU_nEQp.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 6183,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/Bba2fjLl.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 33,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/BkB-hdFL.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/BmbEVWZc.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 261,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/BvJbyR9n.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 613,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/C0dBw3GJ.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 384,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/C9Vo3Rgc.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 349,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/CCBFf6kh.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 48444,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/CIk0dRa8.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 33,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/CPQVWmjH.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 537,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/CQjzj2UY.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 7234,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/CU2r2yyI.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 425,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/CVgZ-18q.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 3270,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/CXKWp2oj.css",
+          "status_code": 200,
+          "content_type": "text/css",
+          "response_size": null,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/CcNb76ei.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 263,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/ChI4Lo_E.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 370,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/Cnv60fOk.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 5093,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/Cs_Obglz.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 327,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/CtXWsog7.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 5826,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/Cu3haR9m.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1415,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/CwqiAqiG.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 510,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/D6T12k7W.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 2782,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/DIWfQBHa.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 33,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/DJxb0tdl.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 456,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/DKlHunib.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1055,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/DL6GDE0H.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/DLB3JDM5.css",
+          "status_code": 200,
+          "content_type": "text/css",
+          "response_size": 1901,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/DXDWvevJ.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 3836,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/DXQQDIxU.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1187,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/DeOyxM-x.css",
+          "status_code": 200,
+          "content_type": "text/css",
+          "response_size": 2643,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/Dj4jC69Q.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 365,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/DuHl_YS4.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1902,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/DwBUSkJx.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1045,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/Enn9TR1F.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 8497,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/H6YP9orS.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 306696,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/NShFuGJM.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 315,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/Pr2UsYhd.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 4654,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/X80gvA6j.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 2619,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/aJ_brIic.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 59,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/1vRpLVze.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 268,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/53SQlm9m.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 23948,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/9ZHRSKR-.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 11380,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/B-0Dlt5m.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 288,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/B3KLIx2E.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 252,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/BSZPiF1A.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 318,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/B_0-us0P.min.js",
+          "status_code": null,
+          "content_type": null,
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/BaYEw3zB.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1880,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/Bmw7IMYv.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 2700,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/BqyAEse1.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 325,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/BrWjHtMg.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 566,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/C0FnF6B9.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1291,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/C4p-0d_H.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 70,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/C6xD-4qX.min.js",
+          "status_code": null,
+          "content_type": null,
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/CVnP9oLm.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 122,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/CajXkCJN.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 633,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/CazNAB8d.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 671,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/CcrIJmvW.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1350,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/CpsAzUTn.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 3179,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/Cud3ReAJ.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 56,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/Cw9ICuNw.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1643,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/Czf8UqHq.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 70,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/D11i7_Q8.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 14462,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/D8Q8DIk0.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 932,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/DDD2mTe4.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 863,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/D_akqU2m.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1189,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/DduPUXHL.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1535,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/DgPrA_Sp.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 2912,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/DmJ_zehR.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1430,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/Dq_LZy7M.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1773,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/L8GM_nr2.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 431,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/NLJXpA-q.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 323,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/WhUMVTpk.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 10185,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/XEUfE8Yp.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 354,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/g1gSo14v.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1095,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/j7aIBfMu.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 2712,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/chunks/zP_wlhzN.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1429,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/hIR5LPnn.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 1021,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/hKIs55i9.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 2107,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/assets/k9zO0GYO.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 208,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/nJCwRkqb.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 75,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/assets/xIHT06Dk.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": 890,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 146495,
+          "depth": 0
+        },
+        {
+          "url": "https://waymo.com/blog/2020/10/sharing-our-safety-framework",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 77,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2020/10/sharing-our-safety-framework/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22633,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2021/03/replaying-real-life/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22683,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2022/06/why-i-ride-with-waymo-candace",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 78,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2022/06/why-i-ride-with-waymo-candace/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 20347,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2022/09/benchmarking-av-safety/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22182,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2022/10/launching-waymo-accessibility-network/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21246,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2022/12/waymos-collision-avoidance-testing/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22262,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2023/02/first-million-rider-only-miles-how/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21334,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2023/03/a-blueprint-for-av-safety-waymos",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 81,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2023/03/a-blueprint-for-av-safety-waymos/",
+          "status_code": null,
+          "content_type": null,
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2023/12/waymo-significantly-outperforms-comparable-human-benchmarks-over-7-million/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22316,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2024/09/waymo-and-uber-expand-partnership/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 19472,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2024/12/new-swiss-re-study-waymo",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 73,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2024/12/new-swiss-re-study-waymo/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 20805,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2024/12/partnering-with-nihon-kotsu-and-go-on-our-first-international-road-trip",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 120,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2024/12/partnering-with-nihon-kotsu-and-go-on-our-first-international-road-trip/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 19786,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2025/02/introducing-drivership-a-new-framework-for-good-driving",
+          "status_code": null,
+          "content_type": null,
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2025/05/waymo-making-streets-safer-for-vru",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 83,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2025/05/waymo-making-streets-safer-for-vru/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 20547,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2025/07/advancing-vision-zero",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 70,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2025/07/advancing-vision-zero/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21152,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2025/11/independent-audits",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 67,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2025/11/independent-audits/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 20335,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/02/ro-on-6th-gen-waymo-driver/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 23497,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/07/time-geo-crash-risk-effect/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22279,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/09/visionforlondon/?ref=news",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 20633,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/10/incident-management-exercises/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 19953,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/10/toyota-bz4x-partnership",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 72,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/10/toyota-bz4x-partnership/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 20085,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/10/waymo-in-madrid-region",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 71,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/10/waymo-in-madrid-region/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21887,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/10/waymo-in-toronto",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 65,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/10/waymo-in-toronto/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22459,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/11/because-women",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 62,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/11/because-women/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 19391,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/11/uk-accessibility-network",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 73,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/11/uk-accessibility-network/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 86383,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/blog/2026/11/winter-weather-preparedness",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 76,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/11/winter-weather-preparedness/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21221,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/12/ride-rewind-2026",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 65,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/12/ride-rewind-2026/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 80891,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/blog/2026/12/waymoxamd",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 58,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/2026/12/waymoxamd/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 78883,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/blog/search/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 68557,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/blog/search/?start=7",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 17686,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/blog/search/?t=Company+News",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 68557,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/blog/search/?t=Life+at+Waymo",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 68557,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/blog/search/?t=Rides",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 68557,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/blog/search/?t=Safety",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 68557,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/blog/search/?t=Technology",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 68557,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/blog/search/?type=shorts",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 68559,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/blog/shorts/allegiant-partnership/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 76557,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/blog/shorts/las-airport/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 76886,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/blog/shorts/more-places/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 75367,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/blog/shorts/sat-sd-tpa/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 77114,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/blog/shorts/sfbasevereweather/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 76454,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/blog/shorts/silver-ojai/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 75183,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/blog/shorts/waymo-and-ramp/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 75947,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/business",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 44,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/business/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 138993,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/community",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 45,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/community/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 300329,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/community/articles/a-fresh-start-waymo-and-phoenix-nonprofits-new-spin-on-laundry-service/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/community/articles/cnib-inclusive-safe-mobility/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/community/articles/collective-mobility-la-cycling-advocate-shares-road-with-parents-in-a-waymo/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/community/articles/driving-judgement-free-zones-waymo-and-homeboy-industries-partner-in-l-a/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/community/articles/freedom-to-roll-skate-hunnies-and-beyond-the-board-see-a-safer-future-with/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/community/articles/mother-daughter-disability-advocates-toronto-ride-with-waymo/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/community/articles/national-epilepsy-month-2025/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/community/articles/summer-of-stem/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/community/articles/uk-safety-and-accessibility-experts-ride-with-waymo-ahead-of-its-london/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/community/articles/unlimited-potential/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/community/impact",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 52,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/community/impact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 150676,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/community/partners",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 54,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/community/partners/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 1450926,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/community/voices",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 52,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/community/voices/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 280447,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/company/amar-mehta/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/company/becky-bucich/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/company/dmitri-dolgov/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/company/mauricio-pena/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/company/nick-webb/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/company/ryan-mcnamara/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/company/saswat-panigrahi/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/company/satish-jeyachandran/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/company/srikanth-thirumalai/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/company/steve-fieler/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/company/suzanne-philion/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/company/tekedra-mawakana/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/contact",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 43,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/contact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 103524,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/contact/feedback",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 52,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/contact/feedback/",
+          "status_code": 302,
+          "content_type": "text/plain",
+          "response_size": 71,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/cybersecurity-research/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 20431,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/faq",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 39,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/faq/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 170601,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/favicon.png",
+          "status_code": 200,
+          "content_type": "image/png",
+          "response_size": 7662,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/first-responders/",
+          "status_code": 302,
+          "content_type": "text/plain",
+          "response_size": 39,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/firstresponders/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22543,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/fonts/GT-Walsheim-Medium-subset.woff2",
+          "status_code": 200,
+          "content_type": "font/woff2",
+          "response_size": 46400,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/fonts/GT-Walsheim-Regular-subset.woff2",
+          "status_code": 200,
+          "content_type": "font/woff2",
+          "response_size": 47620,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/form-submit/submit",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 54,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/form-submit/submit/",
+          "status_code": 404,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/integrations/ramp/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 86347,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/intl/es/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 365628,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/intl/es/about/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 39309,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/business",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 52,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/business/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/community",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 53,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/community/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 41767,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/community/impact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 27762,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/community/partners/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 222469,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/community/voices/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 40829,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/contact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21263,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/faq/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 32291,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/first-responders/",
+          "status_code": 302,
+          "content_type": "text/plain",
+          "response_size": 47,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/firstresponders/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 23544,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/integrations/ramp/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 20463,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/legal/requests/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21696,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/privacy/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 35226,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/research/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 39082,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/rides/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 50089,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/safety/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 29261,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/safety/impact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 76092,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/safety/research/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21815,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/sustainability/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 36237,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/terms/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 26796,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/updates/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 44361,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/waymo-driver/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/waymo-on-uber/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 32112,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/es/zero-tolerance/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 20901,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/",
+          "status_code": null,
+          "content_type": null,
+          "response_size": null,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/intl/fil/about/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 39002,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/business/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/community/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 41247,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/community/impact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 27607,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/community/partners/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 222489,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/community/voices/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 51318,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/contact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21243,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/faq/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 32105,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/integrations/ramp/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 20436,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/legal/requests/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21695,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/privacy/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 35531,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/research/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 39102,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/rides/",
+          "status_code": null,
+          "content_type": null,
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/safety/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 29142,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/safety/impact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 73828,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/safety/research/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21811,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/sustainability/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 36181,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/terms/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 26806,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/updates/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 43968,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/waymo-driver/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/waymo-on-uber/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 31904,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/fil/zero-tolerance/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 20888,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 365080,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/intl/jp/about/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 41500,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/business",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 52,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/business/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/community",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 53,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/community/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 42245,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/community/impact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 28586,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/community/partners/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 223543,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/community/voices/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 52480,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/contact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22070,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/faq/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 33829,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/first-responders/",
+          "status_code": 302,
+          "content_type": "text/plain",
+          "response_size": 47,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/firstresponders/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 24632,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/integrations/ramp/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21153,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/legal/requests/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22539,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/privacy/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 36714,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/research/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22629,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/rides/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 51464,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/safety/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 27527,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/safety/impact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 76335,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/safety/research/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22648,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/sustainability/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 31990,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/terms/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 27676,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/updates/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 45042,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/waymo-driver/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/waymo-on-uber/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 33432,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/jp/zero-tolerance/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21703,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 361125,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/about/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 40759,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/business",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 55,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/business/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/community",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 56,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/community/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 42022,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/community/impact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 28315,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/community/partners/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 223107,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/community/voices/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 52117,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/contact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21891,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/faq/",
+          "status_code": null,
+          "content_type": null,
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/first-responders/",
+          "status_code": 302,
+          "content_type": "text/plain",
+          "response_size": 50,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/firstresponders/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 24257,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/integrations/ramp/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21029,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/legal/requests/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22316,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/privacy/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 35754,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/research/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 39856,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/rides/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 51176,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/safety/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 30362,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/safety/impact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 78964,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/safety/research/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22422,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/sustainability/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 37472,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/terms/",
+          "status_code": null,
+          "content_type": null,
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/updates/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 44813,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/waymo-driver/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/waymo-on-uber/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 33620,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-cn/zero-tolerance/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21483,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 360465,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/about/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 40419,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/business",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 55,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/business/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/community",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 56,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/community/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 41894,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/community/impact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 28240,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/community/partners/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 223110,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/community/voices/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 52160,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/contact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21802,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/faq/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 33351,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/first-responders/",
+          "status_code": 302,
+          "content_type": "text/plain",
+          "response_size": 50,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/firstresponders/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 24242,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/integrations/ramp/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 20946,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/legal/requests/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22234,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/privacy/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 35614,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/research/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 39793,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/rides/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 50840,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/safety/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 30125,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/safety/impact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 76209,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/safety/research/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22343,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/sustainability/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 37353,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/terms/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 27342,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/updates/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 44700,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/waymo-driver/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/waymo-on-uber/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 33178,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/intl/zh-tw/zero-tolerance/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 21396,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/islands/Search/Search.tsx",
+          "status_code": 404,
+          "content_type": "text/plain",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/islands/SearchResults/SearchResults.tsx",
+          "status_code": 404,
+          "content_type": "text/plain",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/legal/requests/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 106264,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/media-resources",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 51,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/media-resources/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 30418,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/open",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 40,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/open/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 18660,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/privacy",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 43,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/privacy/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 144929,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/research/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 259023,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/research/3d-human-keypoints-estimation-from-point-clouds-in-the-wild-without-human/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/3d-man-3d-multi-frame-attention-network-for-object-detection/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/3d-open-vocabulary-panoptic-segmentation-with-2d-3d-vision-language/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/4d-net-for-learned-multi-modal-alignment/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/a-mechanistic-approach-to-modeling-omnidirectional-motorcyclist-injury-risk/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/active-inference-as-a-general-framework-for-modeling-human-driving-behavior/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/active-inference-as-a-unified-model-of-collision-avoidance-behavior-in-human/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/active-inference-based-modeling-of-human-driver-collision-avoidance-behavior/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/ads-standardization-landscape-making-sense-of-its/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/an-active-inference-model-of-car-following-advant/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/an-omni-directional-model-of-injury-risk-in-planar/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/assessing-a-safety-case-bottom-up-guidance-for-claims-and-evidence/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/attentional-bottleneck-towards-an-interpretable-deep-driving-network/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/automated-brake-onset-detection-in-naturalistic-driving-data/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/baseline-vulnerable-road-user-injury-risk-in-multi/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/being-good-at-driving-characterizing-behavioral-expectations-on-automated/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/benchmarks-for-retrospective-automated-driving-sys/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/block-nerf/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/bridging-the-gap-mechanistic-based-cyclist-injury/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/building-a-credible-case-for-safety-waymos-appro/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/building-scientific-consensus-av-safety-impact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/can-weight-sharing-outperform-random-architecture-search-an-investigation-with-tunas/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/causalagents-a-robustness-benchmark-for-motion-forecasting-using-causal/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/challenges-for-the-evaluation-of-automated-driving/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/characterising-vulnerable-road-user-evasive-manoeu/",
+          "status_code": null,
+          "content_type": null,
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/chauffeurnet-learning-to-drive-by-imitating-the-best-and-synthesizing-the-worst/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/collision-avoidance-effectiveness-of-an-automated/",
+          "status_code": null,
+          "content_type": null,
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/collision-avoidance-testing-of-the-waymo-automated/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/comparative-safety-performance-of-autonomous-and-h/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/comparison-of-waymo-rider-only-crash-data-to-human/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/comparison-of-waymo-rider-only-crash-rates-by-crash-type-to-human-benchmarks/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/cramnet-camera-radar-fusion-with-ray-constrained-cross-attention-for-robust/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/depth-estimation-matters-most-improving-per-object-depth-estimation-for-monocular-3d-detection-and-/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/descriptive-analysis-of-cyclist-dooring-events-usi/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/determination-of-functional-scenarios-for-intersec/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/determining-absence-of-unreasonable-risk-approval-guidelines-for-an/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/developing-a-safety-management-system-for-the-automated-vehicle-industry/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/do-autonomous-vehicles-outperform-latest-generation-human-driven-vehicles-25-million-miles/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/do-time-of-day-and-day-of-week-matter/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/drive-gen-co-evaluating/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/dynamic-benchmarks-spatial-and-temporal-alignment-for-ads-performance/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/embedding-synthetic-off-policy-experience-for-autonomous-driving-via-zero/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/emma/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/emotion-in-an-active-inference-model-of-human-driving/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/end-to-end-multi-view-fusion-for-3d-object-detection-in-lidar-point-clouds/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/field-of-safe-motion/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/framework-for-a-conflict-typology-including-contri/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/from-stoplights-to-on-ramps-a-comprehensive-set-of-crash-rate-benchmarks-for/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/gina-3d-learning-to-generate-implicit-neural-assets-in-the-wild/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/gradtail-learning-long-tailed-data-using-gradient-based-sample-weighting/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/hdmapgen-a-hierarchical-graph-generative-model-of-high-definition-maps/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/hierarchical-imitation-learning-for-stochastic-environments/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/hierarchical-model-based-imitation-learning-for-planning-in-autonomous/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/high-resolution-urban-fatal-crash-rate-benchmarks/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/hum3dil-semi-supervised-multi-modal-3d-human-pose-estimation-for-autonomous/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/identifying-driver-interactions-via-conditional-behavior-prediction/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/imitation-is-not-enough-robustifying-imitation-with-reinforcement-learning/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/improving-3d-object-detection-through-progressive-population-based-augmentation/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/improving-agent-behaviors-with-rl-fine-tuning-for-autonomous-driving/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/improving-the-intra-class-long-tail-in-3d-detection-via-rare-example-mining/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/instance-segmentation-with-cross-modal-consistency/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/interpreting-safety-outcomes-waymos-performance/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/jfp-joint-future-prediction-with-interactive-multi-agent-modeling-for/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/just-pick-a-sign-optimizing-deep-multitask-models-with-gradient-sign-dropout/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/kemp-keyframe-based-hierarchical-end-to-end-deep-model-for-long-term-trajectory-prediction/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/kinematic-characterization-of-micro-mobility-vehic/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/large-scale-interactive-motion-forecasting-for-autonomous-driving--the-waymo-open-motion-dataset/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/lef-late-to-early-temporal-fusion-for-lidar-3d-object-detection/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/less-label-efficient-semantic-segmentation-for-lidar-point-clouds/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/let-3d-ap-longitudinal-error-tolerant-3d-average-precision-for-camera-only/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/lidaraugment-searching-for-scalable-3d-lidar-data-augmentations/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/lidarnas-unifying-and-searching-neural-architectures-for-3d-point-clouds/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/looking-for-an-out-affordances-uncertainty-and-collision-avoidance-behavior/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/measuring-surprise-in-the-wild/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/methodology-for-determining-maximum-injury-potenti/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/modar-using-motion-forecasting-for-3d-object-detection-in-point-cloud/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/modeling-road-user-response-timing-in-naturalistic/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/most-multi-modality-scene-tokenization-for-motion-prediction/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/motion-inspired-unsupervised-perception-and-prediction-in-autonomous-driving/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/motiondiffuser-controllable-multi-agent-motion-prediction-using-diffusion/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/motionlm/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/multi-class-3d-object-detection-with-single-class-supervision/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/multi-modal-3d-human-pose-estimation-with-2d-weak-supervision-in-autonomous-driving/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/multipath-efficient-information-fusion-and-trajectory-aggregation-for-behavior-prediction/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/multipath-multiple-probabilistic-anchor-trajectory-hypotheses-for-behavior-prediction/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/narrowing-the-coordinate-frame-gap-in-behavior-prediction-models-distillation-for-efficient-and-acc/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/nerdi-single-view-nerf-synthesis-with-language-guided-diffusion-as-general/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/occupancy-flow-fields-for-motion-forecasting-in-autonomous-driving/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/offboard-3d-object-detection-from-point-cloud-sequences/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/on-being-prepared-av-incident-management-exercise-practices/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/optimizing-anchor-based-detectors-for-autonomous-driving-scenes/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/particle-based-score-estimation-for-state-space-model-learning-in-autonomous/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/passenger-and-heavy-vehicle-collisions-with-pedest/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/pedestrian-crossing-action-recognition-and-trajectory-prediction-with-3d/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/polyloss-a-polynomial-expansion-perspective-of-classification-loss-functions/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/potential-safety-benefits-associated-with-speed-limit-compliance-in-san/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/pseudo-labeling-for-scalable-3d-object-detection/",
+          "status_code": null,
+          "content_type": null,
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/pseudoaugment-learning-to-use-unlabeled-data-for-data-augmentation-in-point/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/pvtransformer-point-to-voxel-transformer-for-scalable-3d-object-detection/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/r4d-utilizing-reference-objects-for-long-range-distance-estimation/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/range-conditioned-dilated-convolutions-for-scale-invariant-3d-object-detection/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/rate-informed-discovery-via-bayesian-adaptive-multifidelity-sampling/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/rave-checklist-recommendations-for-overcoming-cha/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/reconstructing-sober-driving-baselines/",
+          "status_code": null,
+          "content_type": null,
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/representative-cyclist-collision-injury-risk-distr/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/representative-pedestrian-collision-injury-risk-di/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/resolving-space-sharing-active-inference/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/resolving-uncertainty-on-the-fly-modeling-adaptiv/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/revisiting-3d-object-detection-from-an-egocentric-perspective/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/revisiting-multi-scale-feature-fusion-for-semantic-segmentation/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/riddle-lidar-data-compression-with-range-image-deep-delta-encoding/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/ride-hailing-in-the-safe-system-increased-seat-belt-compliance-and-late/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/rsn-range-sparse-net-for-efficient-accurate-lidar-3d-object-detection/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/s4-driver-scalable-self-supervised-driving-multimodal-large-language-model/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/safety-performance-of-the-waymo-rider-only-automat/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/scalability-in-perception-for-autonomous-driving-waymo-open-dataset/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/scalable-scene-flow-from-point-clouds-in-the-real-world/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/scaling-laws-of-motion-forecasting-and-planning/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/scaling-motion-forecasting-models-with-ensemble-distillation/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/scene-transformer-a-unified-architecture-for-predicting-multiple-agent-trajectories/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/scenecrafter-controllable-multi-view-driving-scene-editing/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/scenediffuser-city-scale-traffic-simulation-via-a-generative-world-model/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/scenediffuser-efficient-and-controllable-driving-simulation-initialization/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/sensor-2-sensor-cross-embodiment-sensor/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/smurf-self-teaching-multi-frame-unsupervised-raft-with-full-image-warping/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/soda-multi-object-tracking-with-soft-data-association/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/spg-unsupervised-domain-adaptation-for-3d-object-detection-via-semantic-point-generation/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/starnet-targeted-computation-for-object-detection-in-point-clouds/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/stinet-spatio-temporal-interactive-network-for-pedestrian-detection-and-trajectory-prediction/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/stopnet-scalable-trajectory-and-occupancy-prediction-for-urban-autonomous-driving/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/streaming-object-detection-for-3-d-point-clouds/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/stt-stateful-tracking-with-transformers-for-autonomous-driving/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/superpixel-transformers-for-efficient-semantic-segmentation/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/surfelgan-synthesizing-realistic-sensor-data-for-autonomous-driving/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/swformer-sparse-window-transformer-for-3d-object-detection-in-point-clouds/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/symphony-learning-realistic-and-diverse-agents-for-autonomous-driving-simulation/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/target-setting-for-high-severity-collisions-tolerance-based-assessment-of/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/taskology-utilizing-task-relations-at-scale/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/the-waymo-open-sim-agents-challenge/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/tnt-target-driven-trajectory-prediction/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/to-the-point-efficient-3d-object-detection-in-the-range-image-with-graph-convolution-kernels/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/unigen-unified-modeling-of-initial-agent-states-and-trajectories-for/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/unsupervised-3d-perception-with-2d-vision-language-distillation-for/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/unsupervised-monocular-depth-learning-in-dynamic-scenes/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/vectornet-encoding-hd-maps-and-agent-dynamics-from-vectorized-representation/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/vn-transformer-rotation-equivariant-attention-for-vector-neurons/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/wayformer/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/waymax/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/waymo-open-dataset-panoramic-video-panoptic-segmentation/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/waymo-public-road-safety-performance-data/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/waymo-safety-report/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/waymo-simulated-driving-behavior-in-reconstructed/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/waymos-fatigue-risk-management-framework-prevent/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/waymos-safety-methodologies-and-safety-readiness/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/womd-lidar/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/world-model-learning-from-demonstrations-with-acti/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/research/zeroing-in-on-traffic-fatalities-in-the-us/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/rides",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 41,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/rides/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 353485,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/safety",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 42,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/safety/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 150434,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/safety/impact",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 49,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/safety/impact/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 417523,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/safety/research",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 51,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/safety/research/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 221321,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/static/images/blog/waypoint-logo.svg",
+          "status_code": 200,
+          "content_type": "image/svg+xml",
+          "response_size": 15607,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/support",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 43,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/support/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 29538,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/support/?formType=request-data-landing",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 29546,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/support/?formType=submit-feedback",
+          "status_code": null,
+          "content_type": null,
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/sustainability",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 50,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/sustainability/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 186133,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/teens/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 38233,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/terms",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 41,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/terms/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 119969,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/uber",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 40,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/uber/",
+          "status_code": 302,
+          "content_type": "text/plain",
+          "response_size": 37,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/updates",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 43,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/updates/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 348579,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/vendor/waymo-driver/fonts/GT-Walsheim-Light.woff",
+          "status_code": 200,
+          "content_type": "font/woff",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/vendor/waymo-driver/fonts/GT-Walsheim-Medium.woff",
+          "status_code": 200,
+          "content_type": "font/woff",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/vendor/waymo-driver/fonts/GT-Walsheim-Regular.woff",
+          "status_code": 200,
+          "content_type": "font/woff",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/vendor/waymo-driver/main.min.js",
+          "status_code": 200,
+          "content_type": "text/javascript",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/vendor/waymo-driver/wd-legacy.min.css",
+          "status_code": 200,
+          "content_type": "text/css",
+          "response_size": null,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/waymo-accessibility-network-uk",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 66,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/waymo-accessibility-network-uk/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 22621,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/waymo-accessibility-network/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 26129,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/waymo-driver",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 48,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/waymo-driver/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 187999,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/waymo-on-uber",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 49,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/waymo-on-uber/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 168463,
+          "depth": 1
+        },
+        {
+          "url": "https://waymo.com/waymo-one/",
+          "status_code": 302,
+          "content_type": "text/plain",
+          "response_size": 28,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/whereyoucango/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 19499,
+          "depth": 2
+        },
+        {
+          "url": "https://waymo.com/zero-tolerance/",
+          "status_code": 200,
+          "content_type": "text/html",
+          "response_size": 103058,
+          "depth": 1
+        }
+      ]
+    },
+    {
+      "hostname": "www.waymo.com",
+      "ip": "192.178.194.101",
+      "is_alive": true,
+      "url": "https://www.waymo.com",
+      "status_code": 200,
+      "title": "Waymo - Self-Driving Cars - Autonomous Vehicles - Ride-Hail",
+      "tech": {
+        "technologies": [
+          "Contentful",
+          "Google Cloud",
+          "Google Cloud Load Balancing",
+          "Google Cloud Trace",
+          "HSTS",
+          "HTTP/3"
+        ],
+        "webserver": "Google Frontend",
+        "content_type": "text/html",
+        "content_length": 361247,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443",
+        "final_url": "https://waymo.com/",
+        "cnames": [
+          "www3.l.google.com"
+        ]
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://www.waymo.com/",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 52,
+          "depth": 0
+        },
+        {
+          "url": "https://www.waymo.com/safety/impact",
+          "status_code": 301,
+          "content_type": "text/plain",
+          "response_size": 65,
+          "depth": 2
+        }
+      ]
+    },
+    {
+      "hostname": "wwww.waymo.com",
+      "ip": "142.250.181.206",
+      "is_alive": true,
+      "url": "https://wwww.waymo.com",
+      "status_code": 404,
+      "title": "Error 404 (Not Found)!!1",
+      "tech": {
+        "technologies": [
+          "HTTP/3"
+        ],
+        "content_type": "text/html",
+        "content_length": 1561,
+        "cdn": "google",
+        "scheme": "https",
+        "port": "443",
+        "cnames": [
+          "www3.l.google.com"
+        ]
+      },
+      "source": "subfinder",
+      "endpoints": [
+        {
+          "url": "https://wwww.waymo.com/",
+          "status_code": 404,
+          "content_type": "text/html",
+          "response_size": 1561,
+          "depth": 0
+        }
+      ]
+    }
+  ]
+}

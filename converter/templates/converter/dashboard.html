@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON Dataset Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hover: #f1f5f9;
+      --border-soft: #e2e6ed;
+      --border-strong: #cbd5e1;
+      --text-main: #1f2937;
+      --text-muted: #5b6778;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-text: #1e40af;
+    }
+
+    html.night {
+      --bg-page: #111827;
+      --bg-card: #1b2434;
+      --bg-subtle: #151d2b;
+      --bg-hover: #243044;
+      --border-soft: #2c384e;
+      --border-strong: #3b4b68;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: #1e3a5f;
+      --accent-text: #bfdbfe;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .soft-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .soft-panel {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+    }
+
+    .soft-input {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      border-radius: 10px;
+      min-height: 40px;
+    }
+
+    .soft-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .pill-btn {
+      min-height: 38px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .pill-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .primary-cta {
+      min-height: 44px;
+      padding: 0.6rem 1.35rem;
+      border-radius: 11px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .primary-cta:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .primary-cta:active {
+      transform: scale(0.99);
+    }
+
+    .muted-text {
+      color: var(--text-muted);
+    }
+
+    .table-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+
+    .table-scroll::-webkit-scrollbar-track {
+      background: var(--bg-subtle);
+    }
+
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 6px;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 border-b"
+    style="background-color: var(--bg-card); border-color: var(--border-soft);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center font-mono text-sm font-bold text-white"
+          style="background-color: var(--accent);">
+          {}
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base font-semibold tracking-tight">JSON Dataset Studio</h1>
+            <span id="dbStatusBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full border"
+              style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-muted);">
+              {{ db_label }}
+            </span>
+          </div>
+          <p class="text-xs muted-text">Convert JSON files, save both input &amp; output in the database, and reach them
+            anytime</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Main Navigation Tabs -->
+        <div class="flex items-center p-1 rounded-xl border"
+          style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+          <button id="navWorkspaceBtn" type="button" class="pill-btn active !min-h-[34px] !py-1 !px-3.5 !border-0">
+            Convert Workspace
+          </button>
+          <button id="navVaultBtn" type="button" class="pill-btn !min-h-[34px] !py-1 !px-3.5 !border-0 !bg-transparent">
+            Saved Vault (<span id="vaultCountBadge">0</span>)
+          </button>
+        </div>
+
+        <button id="themeToggleBtn" type="button" class="pill-btn !px-3" title="Switch eye-comfort light/night theme">
+          Night Mode
+        </button>
+
+        <button id="openUploadBtn" type="button" class="primary-cta !min-h-[38px] !py-1.5 !px-4 text-xs">
+          + Upload JSON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner"
+    class="hidden fixed bottom-5 right-5 z-50 soft-card px-4 py-3 text-sm font-medium shadow-lg border-l-4"
+    style="border-left-color: var(--accent);"></div>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex-1 space-y-5">
+    <!-- ==================== VIEW 1: CONVERT WORKSPACE ==================== -->
+    <div id="workspaceView" class="space-y-5">
+      <!-- Ergonomic Control Card -->
+      <section class="soft-card p-5 space-y-5">
+        <!-- Step 1: Active Source JSON -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b"
+          style="border-color: var(--border-soft);">
+          <div class="flex flex-wrap items-center gap-3 flex-1">
+            <span class="text-xs font-semibold uppercase tracking-wider muted-text">1. Input JSON</span>
+            <select id="sourceSelect" class="soft-input px-3 text-sm flex-1 max-w-md">
+              {% for src in sources %}
+                <option value="{{ src.id }}">
+                  {{ src.name }}
+                </option>
+              {% endfor %}
+            </select>
+            <a id="downloadCurrentJsonLink" href="#" class="pill-btn inline-flex items-center gap-1.5 text-xs">
+              Download Current JSON
+            </a>
+          </div>
+
+          <div class="text-xs muted-text" id="activeSourceMeta">Loading file info...</div>
+        </div>
+
+        <!-- Step 2: Table View & Format Pills -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider muted-text">2. Choose Dataset Table</div>
+            <div id="tableTabs" class="flex flex-wrap gap-2"></div>
+            <p id="activeTableDesc" class="text-xs muted-text pt-0.5">Select a table extracted from your JSON.</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider muted-text">3. Choose Output File Type</div>
+            <div id="formatPills" class="flex flex-wrap gap-2">
+              {% for key, fmt in supported_formats.items %}
+              <button type="button" class="pill-btn format-pill" data-format="{{ key }}" title="{{ fmt.description }}">
+                {{ fmt.label }}
+              </button>
+              {% endfor %}
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-0.5">
+              <label id="allTablesWrap" class="hidden items-center gap-2 text-xs cursor-pointer">
+                <input id="allTablesCheck" type="checkbox" class="w-4 h-4 accent-blue-600" />
+                <span>Include all tables in one workbook / SQLite file</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Null Value Replacement + Big Convert CTA -->
+        <div class="soft-panel p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2 flex-1">
+            <div class="text-xs font-semibold uppercase tracking-wider muted-text">4. Null / Empty Values in Output File
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="pill-btn null-pill active" data-mode="keep" data-val="">Keep null</button>
+              <button type="button" class="pill-btn null-pill" data-mode="replace" data-val="N/A">N/A</button>
+              <button type="button" class="pill-btn null-pill" data-mode="replace" data-val="NULL">NULL</button>
+              <button type="button" class="pill-btn null-pill" data-mode="replace" data-val="0">0</button>
+              <button type="button" class="pill-btn null-pill" data-mode="replace" data-val="-">-</button>
+              <button type="button" class="pill-btn null-pill" data-mode="replace" data-val="unknown">unknown</button>
+              <button type="button" class="pill-btn null-pill" data-mode="replace" data-val="">Empty ("")</button>
+              <input id="nullCustomInput" type="text" placeholder="Or type custom..."
+                class="soft-input px-3 text-xs w-40" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button id="exportBtn" type="button" class="primary-cta shadow-sm">
+              Convert, Save Both to DB &amp; Download
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Data Preview & Filters -->
+      <section class="soft-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-semibold">Live Dataset Preview</h2>
+            <p class="text-xs muted-text" id="previewStats">Loading rows...</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="toggleSchemaBtn" type="button" class="pill-btn">
+              Pick Columns (<span id="selectedColCount">0</span>)
+            </button>
+            <button id="resetFiltersBtn" type="button" class="pill-btn">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Quick Facets -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input id="searchInput" type="text" placeholder="Search any column..."
+            class="soft-input px-3.5 text-sm w-full sm:w-64" />
+          <div id="facetFilters" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <!-- Collapsible Column Selector -->
+        <div id="schemaPanel" class="hidden soft-panel p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-semibold">Columns &amp; Schema</div>
+            <div class="flex gap-2">
+              <button id="selectAllColsBtn" type="button" class="pill-btn !min-h-[32px] !py-1 !px-2.5 text-xs">Select
+                All</button>
+              <button id="clearColsBtn" type="button" class="pill-btn !min-h-[32px] !py-1 !px-2.5 text-xs">Keep First
+                Only</button>
+            </div>
+          </div>
+          <div id="schemaGrid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 max-h-64 overflow-y-auto table-scroll pr-1">
+          </div>
+        </div>
+
+        <!-- Preview Table -->
+        <div class="rounded-xl border overflow-hidden" style="border-color: var(--border-soft);">
+          <div class="overflow-x-auto max-h-[460px] table-scroll">
+            <table class="w-full text-left border-collapse text-[13px]">
+              <thead id="previewHead" class="sticky top-0 z-10 border-b"
+                style="background-color: var(--bg-subtle); border-color: var(--border-soft);"></thead>
+              <tbody id="previewBody" class="divide-y" style="border-color: var(--border-soft);"></tbody>
+            </table>
+          </div>
+
+          <div class="px-4 py-2.5 border-t flex flex-wrap items-center justify-between gap-3 text-xs muted-text"
+            style="background-color: var(--bg-subtle); border-color: var(--border-soft);">
+            <div class="flex items-center gap-2">
+              <label for="pageSizeSelect">Rows per page:</label>
+              <select id="pageSizeSelect" class="soft-input !min-h-[32px] px-2 text-xs">
+                <option value="15">15</option>
+                <option value="25" selected>25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="prevPageBtn" type="button"
+                class="pill-btn !min-h-[32px] !py-1 !px-3 disabled:opacity-40">Prev</button>
+              <span id="pageIndicator" class="font-medium px-1">Page 1 / 1</span>
+              <button id="nextPageBtn" type="button"
+                class="pill-btn !min-h-[32px] !py-1 !px-3 disabled:opacity-40">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Overview Summary & Charts (Collapsible for Clean Focus) -->
+      <section class="soft-card p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-semibold">JSON Summary &amp; Breakdown</h2>
+            <p class="text-xs muted-text">Overview of your active JSON dataset</p>
+          </div>
+          <button id="toggleInsightsBtn" type="button" class="pill-btn !min-h-[34px] text-xs">
+            Hide Charts
+          </button>
+        </div>
+
+        <div id="insightsContent" class="space-y-4">
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+            <div class="soft-panel p-3.5">
+              <div class="text-[11px] uppercase tracking-wider muted-text">Target / Source</div>
+              <div id="kpiTarget" class="text-base font-semibold mt-1 truncate">—</div>
+              <div id="kpiBadge" class="text-[11px] muted-text mt-0.5">—</div>
+            </div>
+            <div class="soft-panel p-3.5">
+              <div id="kpiLabel2" class="text-[11px] uppercase tracking-wider muted-text">Total Hosts</div>
+              <div id="kpiVal2" class="text-xl font-semibold mt-1 tabular-nums">—</div>
+              <div id="kpiSub2" class="text-[11px] muted-text mt-0.5">—</div>
+            </div>
+            <div class="soft-panel p-3.5">
+              <div id="kpiLabel3" class="text-[11px] uppercase tracking-wider muted-text">Live Hosts</div>
+              <div id="kpiVal3" class="text-xl font-semibold mt-1 tabular-nums">—</div>
+              <div id="kpiSub3" class="text-[11px] muted-text mt-0.5">—</div>
+            </div>
+            <div class="soft-panel p-3.5">
+              <div id="kpiLabel4" class="text-[11px] uppercase tracking-wider muted-text">Endpoints</div>
+              <div id="kpiVal4" class="text-xl font-semibold mt-1 tabular-nums">—</div>
+              <div id="kpiSub4" class="text-[11px] muted-text mt-0.5">—</div>
+            </div>
+            <div class="soft-panel p-3.5">
+              <div id="kpiLabel5" class="text-[11px] uppercase tracking-wider muted-text">Technologies</div>
+              <div id="kpiVal5" class="text-xl font-semibold mt-1 tabular-nums">—</div>
+              <div id="kpiSub5" class="text-[11px] muted-text mt-0.5">—</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="soft-panel p-4">
+              <h3 id="chart1Title" class="text-xs font-semibold uppercase tracking-wider muted-text mb-2">HTTP Status
+                Codes</h3>
+              <div class="h-44"><canvas id="chart1"></canvas></div>
+            </div>
+            <div class="soft-panel p-4">
+              <h3 id="chart2Title" class="text-xs font-semibold uppercase tracking-wider muted-text mb-2">Top
+                Technologies</h3>
+              <div class="h-44"><canvas id="chart2"></canvas></div>
+            </div>
+            <div class="soft-panel p-4">
+              <h3 id="chart3Title" class="text-xs font-semibold uppercase tracking-wider muted-text mb-2">Content Types
+              </h3>
+              <div class="h-44"><canvas id="chart3"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 2: SAVED FILES VAULT ==================== -->
+    <div id="vaultView" class="hidden space-y-5">
+      <section class="soft-card p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4"
+          style="border-color: var(--border-soft);">
+          <div>
+            <h2 class="text-base font-semibold">Saved Files Vault (Input JSON + Converted Output)</h2>
+            <p class="text-xs muted-text mt-0.5">Every conversion saves both the original JSON file and the converted
+              dataset file in the database so you can reach either anytime.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="vaultSearchInput" type="text" placeholder="Filter saved files..."
+              class="soft-input px-3 text-xs w-56" />
+            <button id="refreshVaultBtn" type="button" class="pill-btn text-xs">Refresh</button>
+          </div>
+        </div>
+
+        <div id="vaultList" class="space-y-3">
+          <div class="text-sm muted-text py-6 text-center">No saved conversions yet. Convert a dataset in the Workspace
+            tab to store both files here.</div>
+        </div>
+      </section>
+
+      <!-- All Stored Input JSONs -->
+      <section class="soft-card p-5 space-y-3">
+        <div>
+          <h3 class="text-sm font-semibold">All Stored Input JSON Files</h3>
+          <p class="text-xs muted-text">Re-open any uploaded JSON in the workspace or download the original raw JSON.
+          </p>
+        </div>
+        <div id="storedJsonGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Upload Modal -->
+  <div id="uploadModal"
+    class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="soft-card max-w-md w-full p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-soft);">
+        <h3 class="text-base font-semibold">Upload JSON File</h3>
+        <button id="closeUploadBtn" type="button"
+          class="text-lg muted-text hover:opacity-75 cursor-pointer">&times;</button>
+      </div>
+      <p class="text-xs muted-text">Your JSON file will be saved in the database immediately and opened in the
+        workspace.</p>
+      <form id="uploadForm" class="space-y-4">
+        {% csrf_token %}
+        <label id="dropZone" class="block border-2 border-dashed rounded-xl p-7 text-center cursor-pointer transition"
+          style="border-color: var(--border-strong); background-color: var(--bg-subtle);">
+          <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" required />
+          <div class="text-sm font-medium" id="fileDropLabel">Click or drag &amp; drop a .json file here</div>
+          <div class="text-xs muted-text mt-1">Max size: 50 MB</div>
+        </label>
+        <div id="uploadError" class="hidden text-xs p-3 rounded-lg border border-red-300 bg-red-50 text-red-700"></div>
+        <div class="flex justify-end gap-2">
+          <button id="cancelUploadBtn" type="button" class="pill-btn">Cancel</button>
+          <button id="submitUploadBtn" type="submit" class="primary-cta !min-h-[38px] !py-1.5 text-xs">Upload &amp;
+            Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {{ active_source_id|json_script:"active-source-id" }}
+  <script>
+    const initialSourceId = JSON.parse(document.getElementById("active-source-id").textContent);
+    if (initialSourceId !== null) {
+      const sel = document.getElementById("sourceSelect");
+      if (sel) sel.value = String(initialSourceId);
+    }
+    const state = {
+      sourceId: initialSourceId,
+      overview: null,
+        activeTable: null,
+          selectedFormat: "csv",
+            selectedColumns: [],
+              filters: { },
+    search: "",
+      nullMode: "keep",
+        nullValue: "",
+          page: 1,
+            pageSize: 25,
+              charts: { },
+    historyItems: [],
+      sourcesList: [],
+    };
+
+    function escapeHtml(val) {
+      if (val === null || val === undefined) return "";
+      return String(val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "0 B";
+      const units = ["B", "KB", "MB", "GB"];
+      let idx = 0;
+      let num = bytes;
+      while (num >= 1024 && idx < units.length - 1) {
+        num /= 1024;
+        idx++;
+      }
+      return `${num.toFixed(idx === 0 ? 0 : 1)} ${units[idx]}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3400);
+    }
+
+    function isNight() {
+      return document.documentElement.classList.contains("night");
+    }
+
+    function applyTheme(night) {
+      document.documentElement.classList.toggle("night", night);
+      document.getElementById("themeToggleBtn").textContent = night ? "Day Mode" : "Night Mode";
+      localStorage.setItem("json_studio_night", night ? "1" : "0");
+      if (state.overview) renderChartsFromOverview(state.overview);
+    }
+
+    function chartColors() {
+      const night = isNight();
+      return {
+        tick: night ? "#9ca3af" : "#64748b",
+        grid: night ? "#2c384e" : "#e2e6ed",
+        bar: night ? "#60a5fa" : "#3b82f6",
+        barAlt: night ? "#94a3b8" : "#64748b",
+        doughnutBorder: night ? "#1b2434" : "#ffffff",
+        doughnutPalette: ["#2563eb", "#475569", "#0284c7", "#64748b", "#3b82f6", "#94a3b8", "#1d4ed8", "#cbd5e1"],
+      };
+    }
+
+    function renderBarChart(canvasId, labels, values, horizontal = false, colorOverride = null) {
+      const ctx = document.getElementById(canvasId).getContext("2d");
+      if (state.charts[canvasId]) state.charts[canvasId].destroy();
+      const c = chartColors();
+      state.charts[canvasId] = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            data: values,
+            backgroundColor: colorOverride || c.bar,
+            borderRadius: 5,
+          }],
+        },
+        options: {
+          indexAxis: horizontal ? "y" : "x",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: c.tick, font: { size: 11 } }, grid: { color: c.grid } },
+            y: { ticks: { color: c.tick, font: { size: 11 } }, grid: { color: c.grid } },
+          },
+        },
+      });
+    }
+
+    function renderDoughnutChart(canvasId, labels, values) {
+      const ctx = document.getElementById(canvasId).getContext("2d");
+      if (state.charts[canvasId]) state.charts[canvasId].destroy();
+      const c = chartColors();
+      state.charts[canvasId] = new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          labels,
+          datasets: [{
+            data: values,
+            backgroundColor: labels.map((_, i) => c.doughnutPalette[i % c.doughnutPalette.length]),
+            borderColor: c.doughnutBorder,
+            borderWidth: 2,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "right",
+              labels: { color: c.tick, boxWidth: 11, font: { size: 11 } },
+            },
+          },
+        },
+      });
+    }
+
+    function renderChartsFromOverview(data) {
+      const isAoves = data.analytics.schema_type === "aoves_scan";
+      const charts = data.analytics.charts;
+      const c = chartColors();
+
+      if (isAoves) {
+        document.getElementById("chart1Title").textContent = "HTTP Status Codes";
+        renderBarChart("chart1", Object.keys(charts.status_codes || {}), Object.values(charts.status_codes || {}), false, c.bar);
+
+        document.getElementById("chart2Title").textContent = "Top Technologies";
+        renderBarChart("chart2", Object.keys(charts.top_technologies || {}), Object.values(charts.top_technologies || {}), true, c.barAlt);
+
+        document.getElementById("chart3Title").textContent = "Content Types";
+        renderDoughnutChart("chart3", Object.keys(charts.content_types || {}), Object.values(charts.content_types || {}));
+      } else {
+        document.getElementById("chart1Title").textContent = "Table Row Counts";
+        renderBarChart("chart1", Object.keys(charts.table_sizes || {}), Object.values(charts.table_sizes || {}), false, c.bar);
+
+        document.getElementById("chart2Title").textContent = "Null Values per Column";
+        renderBarChart("chart2", Object.keys(charts.null_counts || {}), Object.values(charts.null_counts || {}), true, c.barAlt);
+
+        document.getElementById("chart3Title").textContent = "Table Distribution";
+        renderDoughnutChart("chart3", Object.keys(charts.table_sizes || {}), Object.values(charts.table_sizes || {}));
+      }
+    }
+
+    async function loadOverview() {
+      if (!state.sourceId) return;
+      const res = await fetch(`/api/sources/${state.sourceId}/overview/`);
+      const data = await res.json();
+      state.overview = data;
+
+      document.getElementById("downloadCurrentJsonLink").href = data.source.download_url;
+      document.getElementById("activeSourceMeta").textContent =
+        `${data.source.schema_type} • ${formatBytes(data.source.file_size_bytes)} • Stored in DB`;
+
+      const kpis = data.analytics.kpis;
+      const isAoves = data.analytics.schema_type === "aoves_scan";
+      document.getElementById("kpiTarget").textContent = kpis.target_domain || data.source.name;
+      document.getElementById("kpiBadge").textContent = `${kpis.tool} • ${formatBytes(data.source.file_size_bytes)}`;
+
+      if (isAoves) {
+        document.getElementById("kpiLabel2").textContent = "Total Hosts";
+        document.getElementById("kpiVal2").textContent = kpis.total_hosts.toLocaleString();
+        document.getElementById("kpiSub2").textContent = `Status: ${kpis.status}`;
+
+        document.getElementById("kpiLabel3").textContent = "Live Hosts";
+        document.getElementById("kpiVal3").textContent = kpis.live_hosts.toLocaleString();
+        document.getElementById("kpiSub3").textContent = `${kpis.dead_hosts} unreachable`;
+
+        document.getElementById("kpiLabel4").textContent = "Endpoints";
+        document.getElementById("kpiVal4").textContent = kpis.total_endpoints.toLocaleString();
+        document.getElementById("kpiSub4").textContent = `${kpis.elapsed_seconds}s scan`;
+
+        document.getElementById("kpiLabel5").textContent = "Technologies";
+        document.getElementById("kpiVal5").textContent = kpis.unique_technologies.toLocaleString();
+        document.getElementById("kpiSub5").textContent = "Detected tools";
+      } else {
+        document.getElementById("kpiLabel2").textContent = "Primary Rows";
+        document.getElementById("kpiVal2").textContent = kpis.total_hosts.toLocaleString();
+        document.getElementById("kpiSub2").textContent = "First table";
+
+        document.getElementById("kpiLabel3").textContent = "Tables";
+        document.getElementById("kpiVal3").textContent = kpis.live_hosts.toLocaleString();
+        document.getElementById("kpiSub3").textContent = "Extracted";
+
+        document.getElementById("kpiLabel4").textContent = "Total Rows";
+        document.getElementById("kpiVal4").textContent = kpis.total_endpoints.toLocaleString();
+        document.getElementById("kpiSub4").textContent = "All tables";
+
+        document.getElementById("kpiLabel5").textContent = "Columns";
+        document.getElementById("kpiVal5").textContent = kpis.unique_technologies.toLocaleString();
+        document.getElementById("kpiSub5").textContent = "Attributes";
+      }
+
+      renderChartsFromOverview(data);
+
+      const firstTable = data.tables[0];
+      state.activeTable = firstTable ? firstTable.key : null;
+      state.filters = {};
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      state.page = 1;
+      renderTableTabs();
+      selectTable(state.activeTable);
+    }
+
+    function renderTableTabs() {
+      const container = document.getElementById("tableTabs");
+      container.innerHTML = "";
+      for (const tbl of state.overview.tables) {
+        const active = tbl.key === state.activeTable;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = active ? "pill-btn active" : "pill-btn";
+        btn.textContent = `${tbl.label} (${tbl.row_count.toLocaleString()})`;
+        btn.addEventListener("click", () => selectTable(tbl.key));
+        container.appendChild(btn);
+      }
+    }
+
+    function selectTable(tableKey) {
+      state.activeTable = tableKey;
+      state.filters = {};
+      state.page = 1;
+      const tblMeta = state.overview.tables.find((t) => t.key === tableKey);
+      if (!tblMeta) return;
+
+      document.getElementById("activeTableDesc").textContent = tblMeta.description;
+      state.selectedColumns = [...tblMeta.columns];
+      renderTableTabs();
+      renderSchemaGrid(tblMeta.schema_profile);
+      loadPreview(true);
+    }
+
+    function renderSchemaGrid(profile) {
+      const grid = document.getElementById("schemaGrid");
+      grid.innerHTML = "";
+      document.getElementById("selectedColCount").textContent = `${state.selectedColumns.length}/${profile.length}`;
+
+      for (const col of profile) {
+        const checked = state.selectedColumns.includes(col.name);
+        const card = document.createElement("label");
+        card.className = "flex items-start gap-2.5 p-2.5 rounded-lg border cursor-pointer";
+        card.style.borderColor = "var(--border-soft)";
+        card.style.backgroundColor = "var(--bg-card)";
+        card.innerHTML = `
+          <input type="checkbox" class="mt-0.5 w-4 h-4 accent-blue-600 col-checkbox" value="${escapeHtml(col.name)}" ${checked ? "checked" : ""} />
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-medium truncate">${escapeHtml(col.name)}</div>
+            <div class="text-[11px] muted-text">${escapeHtml(col.dtype)} • ${col.null_count} nulls</div>
+          </div>
+        `;
+        card.querySelector("input").addEventListener("change", (e) => {
+          if (e.target.checked) {
+            if (!state.selectedColumns.includes(col.name)) state.selectedColumns.push(col.name);
+          } else {
+            state.selectedColumns = state.selectedColumns.filter((c) => c !== col.name);
+          }
+          document.getElementById("selectedColCount").textContent = `${state.selectedColumns.length}/${profile.length}`;
+          loadPreview(false);
+        });
+        grid.appendChild(card);
+      }
+    }
+
+    function buildQueryParams(includeColumns = true) {
+      const params = new URLSearchParams();
+      if (state.activeTable) params.set("table", state.activeTable);
+      if (state.search) params.set("search", state.search);
+      params.set("page", String(state.page));
+      params.set("page_size", String(state.pageSize));
+      params.set("null_mode", state.nullMode);
+      if (state.nullMode === "replace") {
+        params.set("null_value", state.nullValue);
+      }
+      if (includeColumns && state.selectedColumns.length > 0) {
+        params.set("columns", state.selectedColumns.join(","));
+      }
+      for (const [k, v] of Object.entries(state.filters)) {
+        if (v !== "") params.set(`filter_${k}`, v);
+      }
+      return params;
+    }
+
+    function renderFacets(facets) {
+      const wrap = document.getElementById("facetFilters");
+      wrap.innerHTML = "";
+      for (const [col, values] of Object.entries(facets)) {
+        const sel = document.createElement("select");
+        sel.className = "soft-input px-2.5 text-xs";
+        const defaultOpt = document.createElement("option");
+        defaultOpt.value = "";
+        defaultOpt.textContent = `${col}: All`;
+        sel.appendChild(defaultOpt);
+        for (const val of values) {
+          const opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = `${col}: ${val}`;
+          if (state.filters[col] === val) opt.selected = true;
+          sel.appendChild(opt);
+        }
+        sel.addEventListener("change", (e) => {
+          state.filters[col] = e.target.value;
+          state.page = 1;
+          loadPreview(false);
+        });
+        wrap.appendChild(sel);
+      }
+    }
+
+    function formatCell(val) {
+      if (val === null || val === undefined) {
+        return '<span class="muted-text italic opacity-70">null</span>';
+      }
+      if (val === "") {
+        return '<span class="muted-text italic opacity-70">(empty)</span>';
+      }
+      const str = String(val);
+      const display = str.length > 75 ? str.slice(0, 72) + "..." : str;
+      return `<span title="${escapeHtml(str)}">${escapeHtml(display)}</span>`;
+    }
+
+    async function loadPreview(refreshFacets = false) {
+      if (!state.sourceId || !state.activeTable) return;
+      const params = buildQueryParams(true);
+      const res = await fetch(`/api/sources/${state.sourceId}/preview/?${params.toString()}`);
+      const data = await res.json();
+
+      if (refreshFacets) renderFacets(data.filter_facets || {});
+
+      const head = document.getElementById("previewHead");
+      const body = document.getElementById("previewBody");
+
+      head.innerHTML = `<tr>${data.active_columns.map((c) => `<th class="px-3.5 py-2.5 font-semibold whitespace-nowrap">${escapeHtml(c)}</th>`).join("")}</tr>`;
+
+      if (!data.rows.length) {
+        body.innerHTML = `<tr><td colspan="${Math.max(data.active_columns.length, 1)}" class="px-4 py-8 text-center muted-text">No matching rows found.</td></tr>`;
+      } else {
+        body.innerHTML = data.rows.map((row) => `
+          <tr style="transition: background-color 0.1s;" onmouseover="this.style.backgroundColor='var(--bg-hover)'" onmouseout="this.style.backgroundColor='transparent'">
+            ${data.active_columns.map((c) => `<td class="px-3.5 py-2.5 whitespace-nowrap">${formatCell(row[c])}</td>`).join("")}
+          </tr>
+        `).join("");
+      }
+
+      document.getElementById("previewStats").textContent =
+        `Showing ${data.rows.length} rows (${data.total_filtered.toLocaleString()} matched of ${data.total_unfiltered.toLocaleString()} total)`;
+      document.getElementById("pageIndicator").textContent = `Page ${data.page} / ${data.total_pages}`;
+      document.getElementById("prevPageBtn").disabled = data.page <= 1;
+      document.getElementById("nextPageBtn").disabled = data.page >= data.total_pages;
+    }
+
+    async function loadVault() {
+      const [histRes, srcRes] = await Promise.all([fetch("/api/history/"), fetch("/api/sources/")]);
+      const histData = await histRes.json();
+      const srcData = await srcRes.json();
+      state.historyItems = histData.history || [];
+      state.sourcesList = srcData.sources || [];
+      document.getElementById("vaultCountBadge").textContent = String(state.historyItems.length);
+      renderVault();
+      renderStoredJsons();
+    }
+
+    function renderVault() {
+      const q = document.getElementById("vaultSearchInput").value.trim().toLowerCase();
+      const container = document.getElementById("vaultList");
+      const items = state.historyItems.filter((r) => {
+        if (!q) return true;
+        return (
+          r.source_name.toLowerCase().includes(q) ||
+          r.output_filename.toLowerCase().includes(q) ||
+          r.output_format.toLowerCase().includes(q) ||
+          r.table_key.toLowerCase().includes(q)
+        );
+      });
+
+      if (!items.length) {
+        container.innerHTML = '<div class="text-sm muted-text py-8 text-center">No saved conversion pairs found yet.</div>';
+        return;
+      }
+
+      container.innerHTML = items.map((r) => {
+        const nullLabel = r.null_mode === "replace" ? `Null -> "${r.null_value === "" ? "(empty)" : escapeHtml(r.null_value)}"` : "Nulls kept";
+        return `
+          <div class="soft-panel p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2 text-xs muted-text">
+                <span>${escapeHtml(r.created_at)}</span>
+                <span>•</span>
+                <span>Table: <strong style="color: var(--text-main);">${escapeHtml(r.table_key)}</strong></span>
+                <span>•</span>
+                <span>${r.row_count.toLocaleString()} rows × ${r.column_count} cols</span>
+                <span>•</span>
+                <span>${nullLabel}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <span class="text-xs px-2 py-0.5 rounded-md border font-medium" style="border-color: var(--border-strong); background-color: var(--bg-card);">
+                  1. Input JSON: ${escapeHtml(r.source_name)} (${formatBytes(r.source_size_bytes)})
+                </span>
+                <span class="muted-text text-xs">→</span>
+                <span class="text-xs px-2 py-0.5 rounded-md border font-medium" style="border-color: var(--accent); background-color: var(--accent-soft); color: var(--accent-text);">
+                  2. Output ${escapeHtml(r.output_format.toUpperCase())}: ${escapeHtml(r.output_filename)} (${formatBytes(r.output_size_bytes)})
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" onclick="openSourceInWorkspace(${r.source_id})" class="pill-btn !min-h-[36px] text-xs">
+                Open in Workspace
+              </button>
+              <a href="${escapeHtml(r.source_download_url)}" class="pill-btn inline-flex items-center !min-h-[36px] text-xs">
+                Download JSON
+              </a>
+              <a href="${escapeHtml(r.output_download_url)}" class="primary-cta inline-flex items-center !min-h-[36px] !py-1.5 text-xs">
+                Download ${escapeHtml(r.output_format.toUpperCase())}
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderStoredJsons() {
+      const grid = document.getElementById("storedJsonGrid");
+      if (!state.sourcesList.length) {
+        grid.innerHTML = '<div class="text-xs muted-text">No JSON files stored yet.</div>';
+        return;
+      }
+      grid.innerHTML = state.sourcesList.map((s) => `
+        <div class="soft-panel p-3.5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-sm font-medium truncate" title="${escapeHtml(s.name)}">${escapeHtml(s.name)}</div>
+            <div class="text-xs muted-text mt-0.5">${escapeHtml(s.schema_type)} • ${formatBytes(s.file_size_bytes)}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openSourceInWorkspace(${s.id})" class="pill-btn !min-h-[34px] !py-1 text-xs flex-1">
+              Open
+            </button>
+            <a href="${escapeHtml(s.download_url)}" class="pill-btn !min-h-[34px] !py-1 text-xs inline-flex items-center justify-center flex-1">
+              Download JSON
+            </a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.openSourceInWorkspace = function (sourceId) {
+      state.sourceId = sourceId;
+      document.getElementById("sourceSelect").value = String(sourceId);
+      switchTab("workspace");
+      loadOverview();
+    };
+
+    function switchTab(tab) {
+      const isWs = tab === "workspace";
+      document.getElementById("workspaceView").classList.toggle("hidden", !isWs);
+      document.getElementById("vaultView").classList.toggle("hidden", isWs);
+      document.getElementById("navWorkspaceBtn").classList.toggle("active", isWs);
+      document.getElementById("navVaultBtn").classList.toggle("active", !isWs);
+      if (!isWs) loadVault();
+    }
+
+    function selectFormatPill(fmt) {
+      state.selectedFormat = fmt;
+      document.querySelectorAll(".format-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.format === fmt);
+      });
+      const wrap = document.getElementById("allTablesWrap");
+      if (fmt === "xlsx" || fmt === "sqlite") {
+        wrap.classList.remove("hidden");
+        wrap.classList.add("inline-flex");
+      } else {
+        wrap.classList.add("hidden");
+        wrap.classList.remove("inline-flex");
+      }
+    }
+
+    // Bind Format Pills
+    document.querySelectorAll(".format-pill").forEach((btn) => {
+      btn.addEventListener("click", () => selectFormatPill(btn.dataset.format));
+    });
+    selectFormatPill("csv");
+
+    // Bind Null Pills
+    document.querySelectorAll(".null-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".null-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.nullMode = btn.dataset.mode;
+        state.nullValue = btn.dataset.val;
+        document.getElementById("nullCustomInput").value = state.nullMode === "replace" ? state.nullValue : "";
+        loadPreview(false);
+      });
+    });
+
+    let nullTimer = null;
+    document.getElementById("nullCustomInput").addEventListener("input", (e) => {
+      document.querySelectorAll(".null-pill").forEach((b) => b.classList.remove("active"));
+      state.nullMode = "replace";
+      state.nullValue = e.target.value;
+      clearTimeout(nullTimer);
+      nullTimer = setTimeout(() => loadPreview(false), 180);
+    });
+
+    // Navigation & Theme
+    document.getElementById("navWorkspaceBtn").addEventListener("click", () => switchTab("workspace"));
+    document.getElementById("navVaultBtn").addEventListener("click", () => switchTab("vault"));
+    document.getElementById("themeToggleBtn").addEventListener("click", () => applyTheme(!isNight()));
+
+    document.getElementById("toggleInsightsBtn").addEventListener("click", () => {
+      const content = document.getElementById("insightsContent");
+      const hidden = content.classList.toggle("hidden");
+      document.getElementById("toggleInsightsBtn").textContent = hidden ? "Show Charts" : "Hide Charts";
+    });
+
+    // Workspace Controls
+    document.getElementById("sourceSelect").addEventListener("change", (e) => {
+      state.sourceId = Number(e.target.value);
+      loadOverview();
+    });
+
+    let searchTimer = null;
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.search = e.target.value;
+        state.page = 1;
+        loadPreview(false);
+      }, 200);
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      state.search = "";
+      state.filters = {};
+      state.page = 1;
+      document.getElementById("searchInput").value = "";
+      loadPreview(true);
+    });
+
+    document.getElementById("toggleSchemaBtn").addEventListener("click", () => {
+      document.getElementById("schemaPanel").classList.toggle("hidden");
+    });
+
+    document.getElementById("selectAllColsBtn").addEventListener("click", () => {
+      const tblMeta = state.overview.tables.find((t) => t.key === state.activeTable);
+      if (!tblMeta) return;
+      state.selectedColumns = [...tblMeta.columns];
+      renderSchemaGrid(tblMeta.schema_profile);
+      loadPreview(false);
+    });
+
+    document.getElementById("clearColsBtn").addEventListener("click", () => {
+      const tblMeta = state.overview.tables.find((t) => t.key === state.activeTable);
+      if (!tblMeta) return;
+      state.selectedColumns = [tblMeta.columns[0]];
+      renderSchemaGrid(tblMeta.schema_profile);
+      loadPreview(false);
+    });
+
+    document.getElementById("pageSizeSelect").addEventListener("change", (e) => {
+      state.pageSize = Number(e.target.value);
+      state.page = 1;
+      loadPreview(false);
+    });
+
+    document.getElementById("prevPageBtn").addEventListener("click", () => {
+      if (state.page > 1) {
+        state.page--;
+        loadPreview(false);
+      }
+    });
+
+    document.getElementById("nextPageBtn").addEventListener("click", () => {
+      state.page++;
+      loadPreview(false);
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      if (!state.sourceId || !state.activeTable) return;
+      const params = buildQueryParams(true);
+      params.set("format", state.selectedFormat);
+      if (document.getElementById("allTablesCheck").checked) {
+        params.set("all_tables", "1");
+      }
+      window.location.href = `/api/sources/${state.sourceId}/export/?${params.toString()}`;
+      showToast("Converting dataset and saving both files to the database...");
+      setTimeout(loadVault, 1000);
+    });
+
+    document.getElementById("vaultSearchInput").addEventListener("input", renderVault);
+    document.getElementById("refreshVaultBtn").addEventListener("click", loadVault);
+
+    // Upload Modal + Drag & Drop
+    const uploadModal = document.getElementById("uploadModal");
+    const fileInput = document.getElementById("jsonFileInput");
+    const dropZone = document.getElementById("dropZone");
+
+    document.getElementById("openUploadBtn").addEventListener("click", () => uploadModal.classList.remove("hidden"));
+    document.getElementById("closeUploadBtn").addEventListener("click", () => uploadModal.classList.add("hidden"));
+    document.getElementById("cancelUploadBtn").addEventListener("click", () => uploadModal.classList.add("hidden"));
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      document.getElementById("fileDropLabel").textContent = file ? file.name : "Click or drag & drop a .json file here";
+    });
+
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.style.borderColor = "var(--accent)";
+    });
+    dropZone.addEventListener("dragleave", () => {
+      dropZone.style.borderColor = "var(--border-strong)";
+    });
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.style.borderColor = "var(--border-strong)";
+      if (e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        document.getElementById("fileDropLabel").textContent = e.dataTransfer.files[0].name;
+      }
+    });
+
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("uploadError");
+      errBox.classList.add("hidden");
+      if (!fileInput.files.length) return;
+
+      const formData = new FormData();
+      formData.append("file", fileInput.files[0]);
+      const csrfToken = document.querySelector("[name=csrfmiddlewaretoken]").value;
+
+      const btn = document.getElementById("submitUploadBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving to DB...";
+
+      try {
+        const res = await fetch("/upload/", {
+          method: "POST",
+          headers: { "X-CSRFToken": csrfToken },
+          body: formData,
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errBox.textContent = data.error || "Upload failed.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        const select = document.getElementById("sourceSelect");
+        const opt = document.createElement("option");
+        opt.value = data.id;
+        opt.textContent = data.name;
+        opt.selected = true;
+        select.prepend(opt);
+        state.sourceId = data.id;
+        uploadModal.classList.add("hidden");
+        document.getElementById("uploadForm").reset();
+        document.getElementById("fileDropLabel").textContent = "Click or drag & drop a .json file here";
+        switchTab("workspace");
+        await loadOverview();
+        await loadVault();
+        showToast(`Saved "${data.name}" to the database.`);
+      } catch (err) {
+        errBox.textContent = String(err);
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Upload & Save";
+      }
+    });
+
+    // Init
+    if (localStorage.getItem("json_studio_night") === "1") {
+      applyTheme(true);
+    }
+    loadOverview();
+    loadVault();
+  </script>
+</body>
+
+</html>
