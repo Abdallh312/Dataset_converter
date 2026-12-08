@@ -7,6 +7,7 @@ from typing import Any
 
 from django.conf import settings
 from django.core.files.storage import FileSystemStorage
+from django.db import connection
 from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_GET, require_POST
@@ -141,6 +142,16 @@ def dashboard(request: HttpRequest) -> HttpResponse:
             "is_supabase": is_supabase,
         },
     )
+
+
+@require_GET
+def healthz(request: HttpRequest) -> JsonResponse:
+    """Lightweight readiness probe verifying database connectivity."""
+    try:
+        connection.ensure_connection()
+    except Exception as exc:
+        return JsonResponse({"status": "error", "detail": str(exc)}, status=503)
+    return JsonResponse({"status": "ok", "database": connection.vendor})
 
 
 @require_GET

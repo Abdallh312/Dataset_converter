@@ -5,3 +5,5 @@ __pycache__/
 *.pyc
 media/
 exports/
+staticfiles/
+.DS_Store

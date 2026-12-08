@@ -6,6 +6,7 @@ app_name = "converter"
 
 urlpatterns = [
     path("", views.dashboard, name="dashboard"),
+    path("healthz/", views.healthz, name="healthz"),
     path("upload/", views.upload_json, name="upload_json"),
     path("api/db-status/", views.api_db_status, name="api_db_status"),
     path("api/sources/", views.api_sources, name="api_sources"),

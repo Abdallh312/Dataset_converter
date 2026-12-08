@@ -224,3 +224,7 @@ class DashboardViewsTests(TestCase):
         db_status = self.client.get("/api/db-status/").json()
         self.assertGreaterEqual(db_status["saved_sources"], 2)
         self.assertGreaterEqual(db_status["saved_conversions"], 2)
+
+        health = self.client.get("/healthz/")
+        self.assertEqual(health.status_code, 200)
+        self.assertEqual(health.json()["status"], "ok")
